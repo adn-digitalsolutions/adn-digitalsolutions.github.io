@@ -261,7 +261,9 @@ function createView(user){
 }
 async function fetchDay(f){const {data}=await sb.from('turnos').select('*').eq('negocio_id',N.id).eq('fecha',f).order('hora');return data||[]}
 const LAB={conf:['Confirmado','b-conf'],asis:['Asistió','b-asis'],canc:['Cancelado','b-canc']};
-function reminderMsg(t){return`Hola ${t.cliente_nombre.split(' ')[0]}! Te recordamos tu turno de ${t.servicio_nombre} el ${fdate(t.fecha)} a las ${hh(t.hora)} en ${N.nombre}. Si no podés venir, avisanos por acá. ¡Te esperamos!`}
+function reminderMsg(t){return`Hola ${t.cliente_nombre.split(' ')[0]}! Te recordamos tu turno de ${t.servicio_nombre} el ${fdate(t.fecha)} a las ${hh(t.hora)} en ${N.nombre}.\n\nConfirmá o cancelá con un toque acá:\n${baseUrl()}?t=${t.id}\n\n¡Te esperamos!`}
+const RESP={confirmo:['Confirmó','b-asis'],cancelo:['Canceló por link','b-canc']};
+const respBadge=t=>t.respuesta&&RESP[t.respuesta]?`<span class="badge ${RESP[t.respuesta][1]}">${RESP[t.respuesta][0]}</span>`:'';
 async function agendaView(){
   const f=ymd(day),today=ymd(new Date());
   app.innerHTML=`<div class="kpis" id="kpis"></div><div class="box"><div class="dayhead"><h2>${f===today?'Hoy, ':''}${esc(fdate(f))}</h2><button class="icon" id="pd" aria-label="Día anterior">‹</button><button class="btn ghost small" id="td">Hoy</button><button class="icon" id="nd" aria-label="Día siguiente">›</button></div><div id="list"><p class="note">Cargando…</p></div></div>`;
@@ -271,16 +273,16 @@ async function agendaView(){
   const wk=(week||[]).filter(t=>t.estado!=='canc');
   document.getElementById('kpis').innerHTML=[['Turnos este día',list.filter(t=>t.estado!=='canc').length],['Turnos esta semana',wk.length],['Facturación estimada semana',money(wk.reduce((a,t)=>a+Number(t.precio||0),0))]].map(([l,v])=>`<div class="kpi"><small>${l}</small><b>${esc(v)}</b></div>`).join('');
   const el=document.getElementById('list');
-  el.innerHTML=list.length?list.map(t=>`<article class="appt"><time>${esc(hh(t.hora))}</time><div><h4>${esc(t.cliente_nombre)}<span class="badge ${LAB[t.estado][1]}">${LAB[t.estado][0]}</span>${t.recordado&&t.estado==='conf'?'<span class="badge b-rec">Recordado</span>':''}</h4><p>${esc(t.servicio_nombre)}${PROS.length>1?' · '+esc(t.profesional_nombre):''} · ${money(t.precio)} · ${esc(t.cliente_tel)}</p></div><div class="acts">${t.estado!=='asis'?`<button class="btn ghost small" data-a="asis" data-id="${t.id}">Asistió</button>`:''}${t.estado!=='canc'?`<button class="btn ghost small" data-a="canc" data-id="${t.id}">Canceló</button>`:`<button class="btn ghost small" data-a="conf" data-id="${t.id}">Reactivar</button>`}${t.estado==='conf'?`<a class="btn small" data-r="${t.id}" href="${esc(wa(t.cliente_tel,reminderMsg(t)))}" target="_blank" rel="noopener">Recordar por WhatsApp</a>`:''}</div></article>`).join(''):'<div class="empty">No hay turnos este día.</div>';
+  el.innerHTML=list.length?list.map(t=>`<article class="appt"><time>${esc(hh(t.hora))}</time><div><h4>${esc(t.cliente_nombre)}<span class="badge ${LAB[t.estado][1]}">${LAB[t.estado][0]}</span>${t.recordado&&t.estado==='conf'&&!t.respuesta?'<span class="badge b-rec">Recordado</span>':''}${respBadge(t)}</h4><p>${esc(t.servicio_nombre)}${PROS.length>1?' · '+esc(t.profesional_nombre):''} · ${money(t.precio)} · ${esc(t.cliente_tel)}</p></div><div class="acts">${t.estado!=='asis'?`<button class="btn ghost small" data-a="asis" data-id="${t.id}">Asistió</button>`:''}${t.estado!=='canc'?`<button class="btn ghost small" data-a="canc" data-id="${t.id}">Canceló</button>`:`<button class="btn ghost small" data-a="conf" data-id="${t.id}">Reactivar</button>`}${t.estado==='conf'?`<a class="btn small" data-r="${t.id}" href="${esc(wa(t.cliente_tel,reminderMsg(t)))}" target="_blank" rel="noopener">Recordar por WhatsApp</a>`:''}</div></article>`).join(''):'<div class="empty">No hay turnos este día.</div>';
   el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{b.disabled=true;await sb.from('turnos').update({estado:b.dataset.a}).eq('id',b.dataset.id);agendaView()});
   el.querySelectorAll('[data-r]').forEach(a=>a.addEventListener('click',()=>{sb.from('turnos').update({recordado:true}).eq('id',a.dataset.r).then(()=>setTimeout(agendaView,400))}));
 }
 async function remindView(){
   const f=ymd(addD(new Date(),1));
   app.innerHTML=`<div class="box"><h2>Recordatorios de mañana</h2><p class="note">${esc(fdate(f))}. Tocá «Enviar» en cada clienta: se abre WhatsApp con el mensaje listo y solo apretás enviar.</p><div id="rl"><p class="note">Cargando…</p></div></div>`;
-  const list=(await fetchDay(f)).filter(t=>t.estado==='conf');
+  const list=(await fetchDay(f)).filter(t=>t.estado==='conf'||t.respuesta==='cancelo');
   const el=document.getElementById('rl');const pend=list.filter(t=>!t.recordado).length;
-  el.innerHTML=list.length?`<p><b>${pend} de ${list.length}</b> pendientes de recordar.</p>`+list.map(t=>`<article class="appt"><time>${esc(hh(t.hora))}</time><div><h4>${esc(t.cliente_nombre)}${t.recordado?'<span class="badge b-rec">Enviado</span>':''}</h4><p>${esc(t.servicio_nombre)} · ${esc(t.cliente_tel)}</p></div><div class="acts"><a class="btn small" data-r="${t.id}" href="${esc(wa(t.cliente_tel,reminderMsg(t)))}" target="_blank" rel="noopener">${t.recordado?'Enviar de nuevo':'Enviar'}</a></div></article>`).join(''):'<div class="empty">Mañana no hay turnos confirmados.</div>';
+  el.innerHTML=list.length?`<p><b>${pend} de ${list.length}</b> pendientes de recordar.</p>`+list.map(t=>`<article class="appt"><time>${esc(hh(t.hora))}</time><div><h4>${esc(t.cliente_nombre)}${t.recordado&&!t.respuesta?'<span class="badge b-rec">Enviado</span>':''}${respBadge(t)}</h4><p>${esc(t.servicio_nombre)} · ${esc(t.cliente_tel)}</p></div><div class="acts"><a class="btn small" data-r="${t.id}" href="${esc(wa(t.cliente_tel,reminderMsg(t)))}" target="_blank" rel="noopener">${t.recordado?'Enviar de nuevo':'Enviar'}</a></div></article>`).join(''):'<div class="empty">Mañana no hay turnos confirmados.</div>';
   el.querySelectorAll('[data-r]').forEach(a=>a.addEventListener('click',()=>{sb.from('turnos').update({recordado:true}).eq('id',a.dataset.r).then(()=>setTimeout(remindView,400))}));
 }
 function linkView(){
@@ -320,9 +322,26 @@ function configView(){
   drawS();drawP();
 }
 
+/* =================== RESPUESTA DE LA CLIENTA =================== */
+async function confirmPage(id){
+  const {data,error}=await sb.rpc('ver_turno',{p_id:id});
+  const t=Array.isArray(data)?data[0]:data;
+  if(error||!t){app.innerHTML=`<div class="box center"><h2>No encontramos este turno</h2><p class="note">Puede que el link esté incompleto. Escribile al local por WhatsApp.</p></div>`;return}
+  brand({nombre:t.negocio,color:t.color,rubro:t.rubro});
+  const draw=msg=>{
+    const done=t.respuesta||t.estado==='canc';
+    app.innerHTML=`<div class="box center ok" style="text-align:center"><p class="note" style="margin:0">Tu turno en ${esc(t.negocio)}</p><div class="big" style="font-size:clamp(34px,6vw,48px);margin-top:8px">${esc(hh(t.hora))}</div><h2 style="font-size:24px;margin-top:6px">${esc(fdate(t.fecha))}</h2><p>${esc(t.servicio)}${t.profesional?` · con ${esc(t.profesional)}`:''}</p>${msg?`<p><b>${esc(msg)}</b></p>`:''}${done?(t.estado==='canc'?`<p class="note">Este turno está cancelado. Si querés otro, podés reservar de nuevo.</p><a class="btn" href="${esc(baseUrl()+'?n='+t.slug)}">Reservar otro turno</a>`:`<p class="note">¡Gracias! El local ya sabe que venís.</p>`):`<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="yes">Sí, voy</button><button class="btn ghost" id="no">No puedo ir, cancelar</button></div>`}${t.whatsapp?`<p style="margin-top:18px"><a href="${esc(wa(t.whatsapp,'Hola! Te escribo por mi turno del '+fdate(t.fecha)+' a las '+hh(t.hora)+'.'))}" target="_blank" rel="noopener">Escribirle al local por WhatsApp</a></p>`:''}</div>`;
+    const go=async r=>{const {data:d,error:e}=await sb.rpc('responder_turno',{p_id:id,p_resp:r});if(e){draw(e.message);return}const x=Array.isArray(d)?d[0]:d;if(x){t.respuesta=x.respuesta;t.estado=x.estado}draw(r==='confirmo'?'¡Listo, te esperamos!':'Turno cancelado. Gracias por avisar.')};
+    const y=document.getElementById('yes'),n=document.getElementById('no');
+    if(y)y.onclick=()=>{y.disabled=true;go('confirmo')};
+    if(n)n.onclick=()=>{n.disabled=true;go('cancelo')};
+  };
+  draw('');
+}
+
 /* =================== INICIO =================== */
-const slug=params.get('n');
-if(slug)bookingPage(slug.toLowerCase());else panel();
+const slug=params.get('n'),tid=params.get('t');
+if(tid)confirmPage(tid);else if(slug)bookingPage(slug.toLowerCase());else panel();
 }
 </script>
 </body>
