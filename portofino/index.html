@@ -48,6 +48,31 @@ nav ul a:hover{opacity:1;color:var(--gold)}
 .btn:hover{background:var(--gold);color:var(--ink)}
 .hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);transition:opacity .4s}
 
+
+/* CARTA */
+#carta{position:relative;padding:130px 6vw 110px;background:radial-gradient(ellipse at 50% 0%,#3a2418 0%,#1a100c 55%,#140c0a 100%)}
+#carta .head{text-align:center;max-width:640px;margin:0 auto}
+#carta h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(48px,7vw,96px);line-height:1}
+#carta .head p{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:19px;margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:34px 0 54px}
+.tab{background:none;border:0;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic;font-size:20px;cursor:pointer;padding:6px 2px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.tab:hover{color:var(--cream)}.tab.on{color:var(--cream);border-color:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:3vw;max-width:1200px;margin:0 auto 70px}
+.dish{text-align:center;transition:opacity .4s,transform .4s}
+.dish .pic{height:230px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(closest-side at 50% 80%,rgba(214,170,98,.16),transparent)}
+.dish img{max-width:92%;max-height:100%;object-fit:contain;filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));transition:transform .5s}
+.dish:hover img{transform:translateY(-8px) scale(1.03)}
+.dish h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:28px;margin-top:18px}
+.dish p{color:var(--muted);font-size:14px;margin-top:6px}
+.dish b{display:block;color:var(--gold);font-weight:400;letter-spacing:1px;margin-top:8px}
+.list{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 64px}
+.row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid rgba(243,230,211,.07)}
+.row span{font-family:'Playfair Display',serif;font-size:19px}
+.row small{display:block;font-family:'Jost',sans-serif;color:var(--muted);font-size:13px;margin-top:3px}
+.row i{flex:1;border-bottom:1px dotted rgba(214,170,98,.35);transform:translateY(-5px)}
+.row b{font-weight:400;color:var(--gold)}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;opacity:.8}
+
 /* MENU SELECTOR */
 #menu{position:relative;min-height:100vh;overflow:hidden;transition:background-color .9s ease;background:#2a1a12;display:flex;align-items:center}
 #menu::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.08),rgba(0,0,0,.55) 75%);pointer-events:none}
@@ -121,7 +146,8 @@ footer{border-top:1px solid rgba(243,230,211,.08);padding:30px 7vw;display:flex;
  </a>
  <ul>
   <li><a href="#top">Inicio</a></li>
-  <li><a href="#menu">La carta</a></li>
+  <li><a href="#carta">La carta</a></li>
+  <li><a href="#menu">Fríos</a></li>
   <li><a href="#visita">Visitanos</a></li>
  </ul>
 </nav>
@@ -148,12 +174,24 @@ footer{border-top:1px solid rgba(243,230,211,.08);padding:30px 7vw;display:flex;
    </div>
    <div class="beat right" data-from="0.86" data-to="1.01">
     <h2>Tu taza<br><em>está lista.</em></h2>
-    <a class="btn" href="#menu">Ver la carta →</a>
+    <a class="btn" href="#carta">Ver la carta →</a>
    </div>
   </div>
   <div class="progress"><i id="bar"></i></div>
   <div class="hint" id="hint">Deslizá para descubrir</div>
  </div>
+</section>
+
+
+<section id="carta">
+ <div class="head">
+  <h2>La carta</h2>
+  <p>Del bancone a tu mesa, como en Italia.</p>
+ </div>
+ <div class="tabs" id="tabs"></div>
+ <div class="feat" id="feat"></div>
+ <div class="list" id="list"></div>
+ <div class="note">Precios de ejemplo · prototipo</div>
 </section>
 
 <section id="menu">
@@ -233,6 +271,38 @@ function show(i,first){
 $("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
 document.addEventListener("keydown",e=>{const r=$("menu").getBoundingClientRect();if(r.top<innerHeight/2&&r.bottom>innerHeight/2){if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)}});
 show(0,true);
+
+
+const carta=[
+ {c:"Cafés",n:"Espresso",d:"Corto, intenso, con crema dorada.",p:"$3.200"},
+ {c:"Cafés",n:"Ristretto",d:"La primera parte del espresso, la más concentrada.",p:"$3.200"},
+ {c:"Cafés",n:"Cappuccino",d:"Espresso, leche texturizada y espuma.",p:"$4.600"},
+ {c:"Cafés",n:"Latte macchiato",d:"Leche caliente manchada con espresso.",p:"$4.800"},
+ {c:"Cafés",n:"Mocaccino",d:"Espresso, chocolate y espuma de leche.",p:"$5.200"},
+ {c:"Cafés",n:"Affogato",d:"Helado de crema bañado en espresso.",p:"$5.900"},
+ {c:"Pastelería",n:"Cornetto",d:"Hojaldrado, con azúcar glas.",p:"$3.400",img:"img/cornetto.png"},
+ {c:"Pastelería",n:"Tiramisù",d:"Mascarpone, vainillas y café.",p:"$6.800",img:"img/tiramisu.png"},
+ {c:"Pastelería",n:"Cannoli siciliani",d:"Rellenos de ricota y pistacho.",p:"$5.600"},
+ {c:"Pastelería",n:"Panna cotta",d:"Con coulis de frutos rojos.",p:"$5.400"},
+ {c:"Salados",n:"Focaccia caprese",d:"Tomate, mozzarella y albahaca.",p:"$8.900",img:"img/focaccia.png"},
+ {c:"Salados",n:"Tramezzino",d:"Jamón cocido, queso y rúcula.",p:"$6.200"},
+ {c:"Salados",n:"Bruschetta",d:"Pan tostado, tomate y oliva.",p:"$5.800"},
+ {c:"Fríos",n:"Latte Freddo",d:"Espresso doble sobre leche fría.",p:"$5.400"},
+ {c:"Fríos",n:"Fragola Freddo",d:"Frutillas frescas y leche fría.",p:"$5.900"},
+ {c:"Fríos",n:"Tè al Limone",d:"Té negro en frío con limón.",p:"$4.900"}
+];
+const cats=["Todos","Cafés","Pastelería","Salados","Fríos"];
+$("tabs").innerHTML=cats.map((c,i)=>'<button class="tab'+(i?'':' on')+'" data-c="'+c+'">'+c+'</button>').join("");
+function carte(c){
+ const it=carta.filter(x=>c==="Todos"||x.c===c);
+ const f=it.filter(x=>x.img);
+ $("feat").style.display=f.length?"":"none";
+ $("feat").innerHTML=f.map(x=>'<div class="dish"><div class="pic"><img src="'+x.img+'" alt="'+x.n+'"></div><h3>'+x.n+'</h3><p>'+x.d+'</p><b>'+x.p+'</b></div>').join("");
+ $("list").innerHTML=it.filter(x=>!x.img).map(x=>'<div class="row"><span>'+x.n+'<small>'+x.d+'</small></span><i></i><b>'+x.p+'</b></div>').join("");
+ [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.c===c));
+}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)carte(b.dataset.c)};
+carte("Todos");
 
 const cv=$("cv"),ctx=cv.getContext("2d"),hero=$("hero"),beats=[...document.querySelectorAll(".beat")];
 const N=192,frames=new Array(N);let target=0,shown=0,last=-1;
