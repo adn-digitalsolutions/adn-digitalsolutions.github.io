@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofino · Caffè Italiano</title>
+<meta name="claude:search" content="Prototipo de sitio web para una cafetería italiana ficticia llamada Portofino. Tiene un video de fondo que avanza con el scroll y una carta de bebidas frías con selector, fondos de color que cambian y nombres gigantes difuminados. Estética oscura y cálida, tipografía serif, estilo landing de cafetería de especialidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d6aa62;--cream:#f3e6d3;--ink:#140c0a;--muted:#b9a89a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Playfair Display',serif}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;transition:background .4s,padding .4s}
+nav.solid{background:rgba(20,12,10,.82);backdrop-filter:blur(10px);padding:14px 5vw}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px}
+.brand b{font-family:'Playfair Display',serif;font-weight:400;font-size:24px;letter-spacing:.5px}
+.brand i{display:block;font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);margin-top:-2px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+nav ul a{opacity:.8;transition:opacity .2s}
+nav ul a:hover{opacity:1;color:var(--gold)}
+
+/* HERO SCROLL VIDEO */
+#hero{position:relative;height:500vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.stage video,.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:flex-start;justify-content:center;padding-top:22vh;background:radial-gradient(ellipse at 50% 60%,#3a2418 0%,#140c0a 70%)}
+.ph span{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border:1px dashed rgba(214,170,98,.4);padding:14px 22px;border-radius:999px}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,10,.55) 0%,rgba(20,12,10,0) 30%,rgba(20,12,10,0) 65%,rgba(20,12,10,.85) 100%);pointer-events:none}
+.progress{position:absolute;right:3vw;top:50%;transform:translateY(-50%);width:2px;height:160px;background:rgba(243,230,211,.15);border-radius:2px}
+.progress i{position:absolute;left:0;top:0;width:100%;background:var(--gold);border-radius:2px;height:0}
+.beats{position:absolute;inset:0;pointer-events:none}
+.beat{position:absolute;left:7vw;bottom:14vh;max-width:620px;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.beat.on{opacity:1;transform:none;pointer-events:auto}
+.beat small{display:block;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.beat h1,.beat h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1.02}
+.beat h2 em{color:var(--gold)}
+.beat p{margin-top:16px;font-size:17px;color:var(--muted);line-height:1.6;max-width:440px}
+.beat.right{left:auto;right:9vw;text-align:right}
+.beat.right p{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:13px 28px;border:1px solid var(--gold);border-radius:999px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cream);transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);transition:opacity .4s}
+
+/* MENU SELECTOR */
+#menu{position:relative;min-height:100vh;overflow:hidden;transition:background-color .9s ease;background:#2a1a12;display:flex;align-items:center}
+#menu::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.08),rgba(0,0,0,.55) 75%);pointer-events:none}
+.ghost{position:absolute;top:13vh;left:0;white-space:nowrap;font-family:'Playfair Display',serif;font-size:clamp(110px,17vw,260px);line-height:1;color:rgba(243,230,211,.07);filter:blur(1.5px);pointer-events:none;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;align-items:center;gap:3vw;padding:120px 6vw 60px}
+.info h3{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(38px,4.4vw,64px);line-height:1.02}
+.info .tag{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:19px;margin-top:14px}
+.info p{color:var(--muted);font-size:15px;line-height:1.7;margin-top:14px;max-width:360px}
+.swap{transition:opacity .45s ease,transform .45s ease}
+.swap.out{opacity:0;transform:translateY(14px)}
+.ctrls{display:flex;align-items:center;gap:14px;margin-top:30px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,230,211,.5);background:none;color:var(--cream);font-size:18px;cursor:pointer;transition:border-color .2s,color .2s}
+.arrow:hover{border-color:var(--gold);color:var(--gold)}
+.count{font-size:13px;letter-spacing:3px;color:var(--muted);margin-left:8px}
+.cup{position:relative;height:72vh;max-height:680px;display:flex;align-items:flex-end;justify-content:center}
+.cup img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cup img.out{opacity:0;transform:translateY(40px) scale(.94)}
+.side{justify-self:end;text-align:left}
+.side h4{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:26px}
+.side p{color:var(--muted);font-size:14px;margin-top:6px}
+.thumbs{display:flex;gap:12px;margin-top:22px}
+.thumb{width:72px;height:96px;border-radius:12px;border:1px solid rgba(243,230,211,.18);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px;transition:border-color .3s,background .3s,transform .3s}
+.thumb img{height:100%;width:auto}
+.thumb:hover{transform:translateY(-4px)}
+.thumb.on{border-color:var(--gold);background:rgba(214,170,98,.1)}
+.floats{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fl{position:absolute;opacity:0;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 20px rgba(0,0,0,.4))}
+.fl.on{opacity:1}
+.fl.blur{filter:blur(4px) drop-shadow(0 18px 20px rgba(0,0,0,.4))}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.fl.on{animation:bob 6s ease-in-out infinite}
+
+/* VISIT */
+#visita{padding:120px 7vw;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center;background:var(--ink)}
+#visita h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(36px,4vw,58px);line-height:1.08}
+#visita h2 em{color:var(--gold)}
+#visita p{color:var(--muted);line-height:1.8;margin-top:18px;max-width:480px}
+.card{border:1px solid rgba(214,170,98,.3);border-radius:18px;padding:34px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:15px}
+.card dt{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:12px;padding-top:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+footer{border-top:1px solid rgba(243,230,211,.08);padding:30px 7vw;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+
+.btn,.count{white-space:nowrap}
+@media (max-width:1200px){.wrap{grid-template-columns:minmax(0,1.15fr) minmax(220px,340px) minmax(0,1fr);gap:2vw}.thumbs{gap:8px}.thumb{width:50px;height:70px}}
+@media (max-width:900px){
+ nav ul{display:none}
+ .wrap{grid-template-columns:1fr;text-align:center;padding-top:110px}
+ .info p{margin-inline:auto}.ctrls{justify-content:center}
+ .cup{height:48vh;order:-1}
+ .side{justify-self:center}.thumbs{justify-content:center}
+ .thumb{width:56px;height:76px}
+ .beat,.beat.right{left:6vw;right:6vw;text-align:left}
+ #visita{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+ <a class="brand" href="#top" aria-label="Portofino">
+  <svg viewBox="0 0 64 64" fill="none" stroke="#d6aa62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M33 4 L33 26 L22 26 Z" fill="#d6aa62" stroke="none"/>
+   <path d="M35 9 L35 26 L44 26 Z" fill="#d6aa62" stroke="none"/>
+   <path d="M14 30 H48 V36 C48 44 42 49 31 49 C20 49 14 44 14 36 Z"/>
+   <path d="M48 33 H52 C55.5 33 55.5 41 52 41 H47"/>
+   <path d="M8 53 C18 50 26 56 36 53 C44 51 50 52 56 51"/>
+   <path d="M14 58 C22 56 30 60 40 57"/>
+  </svg>
+  <span><b>Portofino</b><i>caffè italiano</i></span>
+ </a>
+ <ul>
+  <li><a href="#top">Inicio</a></li>
+  <li><a href="#menu">La carta</a></li>
+  <li><a href="#visita">Visitanos</a></li>
+ </ul>
+</nav>
+
+<section id="hero">
+ <div class="stage" id="top">
+  <div class="ph" id="ph"></div>
+  <video id="vid" src="cafe.mp4" muted playsinline preload="auto" style="display:none"></video>
+  <div class="shade"></div>
+  <div class="beats">
+   <div class="beat on" data-from="0" data-to="0.2">
+    <small>Caffè italiano · desde el grano</small>
+    <h1>Todo empieza<br>en un grano.</h1>
+    <p>Seleccionamos, tostamos y molemos cada día para que tu café llegue a la taza como en Italia.</p>
+   </div>
+   <div class="beat right" data-from="0.3" data-to="0.52">
+    <small>La molienda</small>
+    <h2>El tiempo justo,<br><em>la presión justa.</em></h2>
+   </div>
+   <div class="beat" data-from="0.6" data-to="0.8">
+    <small>El espresso</small>
+    <h2>Crema dorada,<br>cuerpo intenso.</h2>
+    <p>Veinticinco segundos que lo cambian todo.</p>
+   </div>
+   <div class="beat right" data-from="0.86" data-to="1.01">
+    <h2>Tu taza<br><em>está lista.</em></h2>
+    <a class="btn" href="#menu">Ver la carta →</a>
+   </div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="hint" id="hint">Deslizá para descubrir</div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="ghost serif" id="ghost"></div>
+ <div class="floats" id="floats"></div>
+ <div class="wrap">
+  <div class="info">
+   <div class="swap" id="infoBox">
+    <h3 id="dName"></h3>
+    <div class="tag" id="dTag"></div>
+    <p id="dDesc"></p>
+   </div>
+   <div class="ctrls">
+    <button class="arrow" id="prev" aria-label="Anterior">←</button>
+    <button class="arrow" id="next" aria-label="Siguiente">→</button>
+    <span class="count" id="count"></span>
+   </div>
+   <a class="btn" href="#visita">Pedir ahora</a>
+  </div>
+  <div class="cup"><img id="dImg" alt=""></div>
+  <div class="side">
+   <h4>Elegí tu favorito</h4>
+   <p>Fríos, cremosos, hechos al momento.</p>
+   <div class="thumbs" id="thumbs"></div>
+  </div>
+ </div>
+</section>
+
+<section id="visita">
+ <div>
+  <h2>Un rincón de Italia<br><em>para quedarte un rato más.</em></h2>
+  <p>Mesas de mármol, espresso recién extraído y cornetti que salen del horno toda la mañana. Vení solo, con un libro o con quien quieras compartir un buen café.</p>
+  <a class="btn" href="#top">Volver al inicio ↑</a>
+ </div>
+ <div class="card">
+  <dl>
+   <dt>Dirección</dt><dd>Bv. Oroño 1200, Rosario</dd>
+   <dt>Horario</dt><dd>Lunes a sábado · 8 a 21 h<br>Domingos · 9 a 14 h</dd>
+   <dt>Reservas</dt><dd>WhatsApp 341 000-0000</dd>
+   <dt>Instagram</dt><dd>@portofino.caffe</dd>
+  </dl>
+ </div>
+</section>
+
+<footer><span>© 2026 Portofino · Caffè Italiano</span><span>Prototipo · ADN Digital Solutions</span></footer>
+
+<script>
+const drinks=[
+ {name:"Latte Freddo",ghost:"Latte Freddo Espresso",tag:"Espresso doble, servido frío",desc:"Dos shots de nuestro espresso de la casa sobre leche fría y hielo, coronado con crema batida y cacao.",img:"img/d_latte.png",bg:"#2a1a12",fl:"img/bean.png"},
+ {name:"Cioccolato Freddo",ghost:"Cioccolato Fondente",tag:"Cacao amargo, cremoso y frío",desc:"Chocolate al 70 % derretido en leche fría, con salsa de chocolate en las paredes y virutas por encima.",img:"img/d_cioccolato.png",bg:"#2b1510",fl:"img/choco.png"},
+ {name:"Matcha Freddo",ghost:"Matcha Cerimoniale",tag:"Matcha ceremonial, batido a mano",desc:"Matcha de grado ceremonial batido al momento sobre leche fría, con un toque de menta fresca.",img:"img/d_matcha.png",bg:"#16261b",fl:"img/menta2.png",fl2:"img/menta1.png"},
+ {name:"Fragola Freddo",ghost:"Fragola Freddo",tag:"Frutillas frescas y leche fría",desc:"Puré de frutillas de estación con leche fría, frutillas en láminas y crema batida.",img:"img/d_fragola.png",bg:"#3a1016",fl:"img/fresa.png"},
+ {name:"Tè al<br>Limone",ghost:"Tè Nero al Limone",tag:"Té negro con limón siciliano",desc:"Té negro infusionado en frío con rodajas de limón, hielo picado y un brote de menta.",img:"img/d_te.png",bg:"#3a2309",fl:"img/limon.png"}
+];
+const spots=[{l:"6%",t:"14%",w:90,r:-20,b:0},{l:"40%",t:"8%",w:60,r:25,b:1},{l:"60%",t:"70%",w:110,r:15,b:0},{l:"3%",t:"76%",w:70,r:40,b:1},{l:"88%",t:"10%",w:80,r:-30,b:0},{l:"72%",t:"84%",w:56,r:60,b:1}];
+const $=id=>document.getElementById(id);
+let cur=0;
+const floats=$("floats");
+spots.forEach((s,i)=>{const im=document.createElement("img");im.className="fl"+(s.b?" blur":"");Object.assign(im.style,{left:s.l,top:s.t,width:s.w+"px",animationDelay:(i*.7)+"s"});floats.appendChild(im)});
+drinks.forEach((d,i)=>{const b=document.createElement("button");b.className="thumb";b.setAttribute("aria-label",d.name.replace("<br>"," "));b.innerHTML='<img src="'+d.img+'" alt="">';b.onclick=()=>show(i);$("thumbs").appendChild(b);new Image().src=d.img});
+function show(i,first){
+ cur=(i+drinks.length)%drinks.length;const d=drinks[cur];
+ const box=$("infoBox"),img=$("dImg"),gh=$("ghost");
+ if(!first){box.classList.add("out");img.classList.add("out");gh.style.opacity=0;gh.style.transform="translateX(-8%)";}
+ [...floats.children].forEach(f=>f.classList.remove("on"));
+ setTimeout(()=>{
+  $("dName").innerHTML=d.name.includes("<br>")?d.name:d.name.replace(" ","<br>");$("dTag").textContent=d.tag;$("dDesc").textContent=d.desc;
+  img.src=d.img;img.alt=d.name.replace("<br>"," ");gh.textContent=d.ghost+" "+d.ghost;
+  $("menu").style.backgroundColor=d.bg;
+  $("count").textContent=String(cur+1).padStart(2,"0")+" / "+String(drinks.length).padStart(2,"0");
+  [...$("thumbs").children].forEach((t,k)=>t.classList.toggle("on",k===cur));
+  [...floats.children].forEach((f,k)=>{const src=d.fl2&&k%2?d.fl2:d.fl;f.src=src;f.style.transform="rotate("+(spots[k].r+cur*25)+"deg)";setTimeout(()=>f.classList.add("on"),80*k)});
+  gh.style.transform="translateX(0)";gh.style.opacity=1;
+  box.classList.remove("out");img.classList.remove("out");
+ },first?0:420);
+}
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+document.addEventListener("keydown",e=>{const r=$("menu").getBoundingClientRect();if(r.top<innerHeight/2&&r.bottom>innerHeight/2){if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)}});
+show(0,true);
+
+const vid=$("vid"),hero=$("hero"),beats=[...document.querySelectorAll(".beat")];
+let target=0,shown=0,ready=false;
+function vidOn(){ready=true;vid.style.display="block";$("ph").style.display="none";vid.pause()}
+vid.addEventListener("loadedmetadata",vidOn);if(vid.readyState>=1)vidOn();
+vid.addEventListener("error",()=>{ready=false});
+function progress(){const r=hero.getBoundingClientRect();const total=hero.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/total))}
+function onScroll(){
+ const p=progress();target=p;
+ $("bar").style.height=(p*100)+"%";
+ $("hint").style.opacity=p>0.03?0:1;
+ beats.forEach(b=>b.classList.toggle("on",p>=+b.dataset.from&&p<+b.dataset.to));
+ $("nav").classList.toggle("solid",scrollY>hero.offsetHeight-innerHeight);
+}
+function tick(){
+ shown+=(target-shown)*0.12;
+ if(ready&&vid.duration){const t=shown*(vid.duration-0.05);if(Math.abs(vid.currentTime-t)>0.01)vid.currentTime=t}
+ requestAnimationFrame(tick);
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();tick();
+</script>
+</body>
+</html>
