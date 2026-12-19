@@ -29,14 +29,14 @@ nav ul a:hover{opacity:1;color:var(--gold)}
 /* HERO SCROLL VIDEO */
 #hero{position:relative;height:500vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.stage video,.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage canvas,.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph{display:flex;align-items:flex-start;justify-content:center;padding-top:22vh;background:radial-gradient(ellipse at 50% 60%,#3a2418 0%,#140c0a 70%)}
 .ph span{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border:1px dashed rgba(214,170,98,.4);padding:14px 22px;border-radius:999px}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,10,.55) 0%,rgba(20,12,10,0) 30%,rgba(20,12,10,0) 65%,rgba(20,12,10,.85) 100%);pointer-events:none}
 .progress{position:absolute;right:3vw;top:50%;transform:translateY(-50%);width:2px;height:160px;background:rgba(243,230,211,.15);border-radius:2px}
 .progress i{position:absolute;left:0;top:0;width:100%;background:var(--gold);border-radius:2px;height:0}
 .beats{position:absolute;inset:0;pointer-events:none}
-.beat{position:absolute;left:7vw;bottom:14vh;max-width:620px;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.beat{text-shadow:0 2px 24px rgba(0,0,0,.65);position:absolute;left:7vw;bottom:14vh;max-width:620px;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .beat.on{opacity:1;transform:none;pointer-events:auto}
 .beat small{display:block;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .beat h1,.beat h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1.02}
@@ -129,19 +129,19 @@ footer{border-top:1px solid rgba(243,230,211,.08);padding:30px 7vw;display:flex;
 <section id="hero">
  <div class="stage" id="top">
   <div class="ph" id="ph"></div>
-  <video id="vid" src="cafe.mp4" muted playsinline preload="auto" style="display:none"></video>
+  <canvas id="cv"></canvas>
   <div class="shade"></div>
   <div class="beats">
-   <div class="beat on" data-from="0" data-to="0.2">
+   <div class="beat on" data-from="0" data-to="0.1">
     <small>Caffè italiano · desde el grano</small>
     <h1>Todo empieza<br>en un grano.</h1>
     <p>Seleccionamos, tostamos y molemos cada día para que tu café llegue a la taza como en Italia.</p>
    </div>
-   <div class="beat right" data-from="0.3" data-to="0.52">
+   <div class="beat right" data-from="0.16" data-to="0.36">
     <small>La molienda</small>
     <h2>El tiempo justo,<br><em>la presión justa.</em></h2>
    </div>
-   <div class="beat" data-from="0.6" data-to="0.8">
+   <div class="beat" data-from="0.55" data-to="0.75">
     <small>El espresso</small>
     <h2>Crema dorada,<br>cuerpo intenso.</h2>
     <p>Veinticinco segundos que lo cambian todo.</p>
@@ -234,11 +234,15 @@ $("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
 document.addEventListener("keydown",e=>{const r=$("menu").getBoundingClientRect();if(r.top<innerHeight/2&&r.bottom>innerHeight/2){if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)}});
 show(0,true);
 
-const vid=$("vid"),hero=$("hero"),beats=[...document.querySelectorAll(".beat")];
-let target=0,shown=0,ready=false;
-function vidOn(){ready=true;vid.style.display="block";$("ph").style.display="none";vid.pause()}
-vid.addEventListener("loadedmetadata",vidOn);if(vid.readyState>=1)vidOn();
-vid.addEventListener("error",()=>{ready=false});
+const cv=$("cv"),ctx=cv.getContext("2d"),hero=$("hero"),beats=[...document.querySelectorAll(".beat")];
+const N=192,frames=new Array(N);let target=0,shown=0,last=-1;
+const src=i=>"frames/f"+String(i+1).padStart(3,"0")+".jpg";
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";last=-1}
+function near(i){for(let k=0;k<N;k++){const a=i-k,b=i+k;if(a>=0&&frames[a]&&frames[a].complete&&frames[a].naturalWidth)return frames[a];if(b<N&&frames[b]&&frames[b].complete&&frames[b].naturalWidth)return frames[b]}return null}
+function draw(i){const im=near(i);if(!im)return;const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);$("ph").style.display="none"}
+function load(i){if(frames[i])return;const im=new Image();im.decoding="async";im.onload=()=>{if(Math.round(shown*(N-1))===i||last===-1)last=-1};im.src=src(i);frames[i]=im}
+load(0);frames[0].onload=()=>{last=-1};
+for(let step=16;step>=1;step=step>>1)for(let i=0;i<N;i+=step)load(i);
 function progress(){const r=hero.getBoundingClientRect();const total=hero.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/total))}
 function onScroll(){
  const p=progress();target=p;
@@ -248,11 +252,13 @@ function onScroll(){
  $("nav").classList.toggle("solid",scrollY>hero.offsetHeight-innerHeight);
 }
 function tick(){
- shown+=(target-shown)*0.12;
- if(ready&&vid.duration){const t=shown*(vid.duration-0.05);if(Math.abs(vid.currentTime-t)>0.01)vid.currentTime=t}
+ shown+=(target-shown)*0.18;
+ const i=Math.round(shown*(N-1));
+ if(i!==last){draw(i);if(near(i)===frames[i])last=i}
  requestAnimationFrame(tick);
 }
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();tick();
+addEventListener("resize",()=>{size();onScroll()});size();
+addEventListener("scroll",onScroll,{passive:true});onScroll();tick();
 </script>
 </body>
 </html>
