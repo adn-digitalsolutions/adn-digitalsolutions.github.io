@@ -113,6 +113,22 @@ nav ul a:hover{opacity:1;color:var(--gold)}
 .card{border:1px solid rgba(214,170,98,.3);border-radius:18px;padding:34px}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;font-size:15px}
 .card dt{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:12px;padding-top:3px}
+
+@media (max-width:900px){
+ #hero{height:280vh}
+ #carta{padding:100px 5vw 80px}
+ .tabs{gap:6px 18px;margin:26px 0 40px}.tab{font-size:17px}
+ .feat{gap:34px 4vw;margin-bottom:50px}
+ .dish{flex:0 1 44%}.dish .pic{height:130px}.dish h3{font-size:21px;margin-top:12px}.dish p{font-size:12.5px}
+ .row span{font-size:17px}
+ .floats .fl:nth-child(n+4){display:none}
+ .fl{max-width:48px}
+ .fl:nth-child(1){left:4%!important;top:8%!important}
+ .fl:nth-child(2){left:82%!important;top:9%!important}
+ .fl:nth-child(3){left:84%!important;top:40%!important}
+ .wrap{padding-top:96px;gap:22px}
+ .ghost{top:16vh}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 footer{border-top:1px solid rgba(243,230,211,.08);padding:30px 7vw;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 
