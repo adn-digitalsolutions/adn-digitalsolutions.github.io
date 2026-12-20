@@ -61,8 +61,9 @@ nav ul a:hover{opacity:1;color:var(--gold)}
 .tab:hover{color:var(--cream)}.tab.on{color:var(--cream);border-color:var(--gold)}
 .feat{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 3vw;max-width:1200px;margin:0 auto 70px}
 .dish{flex:0 1 250px;text-align:center;transition:opacity .4s,transform .4s}
-.dish .pic{height:230px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(closest-side at 50% 80%,rgba(214,170,98,.16),transparent)}
-.dish img{max-width:92%;max-height:100%;object-fit:contain;filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));transition:transform .5s}
+.dish .pic{position:relative;height:230px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(closest-side at 50% 80%,rgba(214,170,98,.16),transparent)}
+.dish .pic::after{content:"";position:absolute;left:14%;right:14%;bottom:-8px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.dish img{position:relative;z-index:1;max-width:92%;max-height:100%;object-fit:contain;transition:transform .5s}
 .dish:hover img{transform:translateY(-8px) scale(1.03)}
 .dish h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:28px;margin-top:18px}
 .dish p{color:var(--muted);font-size:14px;margin-top:6px}
@@ -90,7 +91,8 @@ nav ul a:hover{opacity:1;color:var(--gold)}
 .arrow:hover{border-color:var(--gold);color:var(--gold)}
 .count{font-size:13px;letter-spacing:3px;color:var(--muted);margin-left:8px}
 .cup{position:relative;height:72vh;max-height:680px;display:flex;align-items:flex-end;justify-content:center}
-.cup img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cup::after{content:"";position:absolute;left:18%;right:18%;bottom:-14px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+.cup img{position:relative;height:100%;width:auto;object-fit:contain;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .cup img.out{opacity:0;transform:translateY(40px) scale(.94)}
 .side{justify-self:end;text-align:left}
 .side h4{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:26px}
@@ -101,9 +103,9 @@ nav ul a:hover{opacity:1;color:var(--gold)}
 .thumb:hover{transform:translateY(-4px)}
 .thumb.on{border-color:var(--gold);background:rgba(214,170,98,.1)}
 .floats{position:absolute;inset:0;z-index:1;pointer-events:none}
-.fl{position:absolute;opacity:0;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 20px rgba(0,0,0,.4))}
+.fl{position:absolute;opacity:0;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .fl.on{opacity:1}
-.fl.blur{filter:blur(4px) drop-shadow(0 18px 20px rgba(0,0,0,.4))}
+.fl.blur{filter:blur(4px)}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
 .fl.on{animation:bob 6s ease-in-out infinite}
 
