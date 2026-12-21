@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Vitta live · Podcast</title>
+<link rel="icon" href="img/1050587c.png">
+<link rel="apple-touch-icon" href="img/1050587c.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Urbanist:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A2148;text-decoration:none}a:hover{color:#8C2F6B}
+button{font-family:inherit;cursor:pointer}
+</style>
+
+<style>
+html{background:#F6EEF3} body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+#screen{width:390px;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(74,33,72,.22),0 0 0 10px #fff,0 0 0 11px rgba(74,33,72,.08)}
+body.phone{display:block;background:#fff} body.phone #screen{zoom:var(--z);border-radius:0;box-shadow:none}
+*{-webkit-tap-highlight-color:transparent}
+body.phone[data-flow=page] nav{position:fixed!important;z-index:5}
+</style>
+<script src="runtime.js"></script>
+</head>
+<body data-flow="page">
+<div id="screen"></div>
+<template id="screen-tpl">
+
+<div style="position: relative; width: 390px; height: var(--vh); overflow: hidden; background: #FFFFFF; color: #4A2148; font-family: Urbanist, sans-serif; font-weight: 500">
+<div style="height: 768px; box-sizing: border-box; overflow-y: auto; padding: 22px 28px 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; margin: 0 -12px"><a href="./" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2148" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></a><span style="font-size: 15px; font-weight: 700">Podcast</span><button aria-label="Guardar" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A2148" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"></path></svg></button></div>
+<img src="img/cbc9ca46.jpg" alt="Flor de pétalos rosados con gotas de agua" style="width: 334px; height: 312px; margin-top: 12px; border-radius: 36px; object-fit: cover; box-shadow: 0 18px 40px rgba(107,74,120,0.18)">
+<h1 style="margin: 24px 0 0; font-family: 'Gilda Display', serif; font-weight: 400; font-size: 28px; line-height: 33px">Hablemos de perimenopausia</h1>
+<span style="margin-top: 6px; font-size: 15px; color: #6E4A69">Con [nombre de la experta]</span>
+<input aria-label="Avance del episodio" type="range" min="0" max="42" value="{{ min }}" onInput="{{ seek }}" style="width: 100%; height: 24px; margin: 14px 0 0; accent-color: #8C2F6B">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #6E4A69"><span>{{ now }}</span><span>42:00</span></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 4px"><button aria-label="Retroceder" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A2148" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"></path><path d="M4.500 10a8 8 0 1 1-.5 4"></path></svg></button>
+<button onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="width: 68px; height: 68px; border: 0; border-radius: 34px; background: #8C2F6B; display: flex; align-items: center; justify-content: center"><sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="#FFFFFF"></path></svg></sc-if><sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 16 16"><path d="M4.500 2.500v11l9-5.500Z" fill="#FFFFFF"></path></svg></sc-if></button>
+<button aria-label="Adelantar" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A2148" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5"></path><path d="M19.500 10a8 8 0 1 0 .5 4"></path></svg></button></div>
+<a href="comida.html" style="flex: none; margin: 16px -8px 14px; min-height: 72px; box-sizing: border-box; border-radius: 22px; background: #FBF1F6; padding: 10px 16px 10px 10px; display: flex; align-items: center; gap: 14px"><img src="img/84d63fd1.jpg" alt="" style="width: 44px; height: 54px; border-radius: 10px; object-fit: cover"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">El libro de este episodio</span><span style="font-size: 14px; color: #6E4A69">[Título del libro]</span></span><span style="font-size: 15px; font-weight: 700; color: #8C2F6B">[PRECIO]</span></a>
+</div>
+<nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #FFFFFF; border-top: 1px solid #F3E6EE; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 12px; font-weight: 600">
+<a href="./" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-5H9v5H4Z"></path></svg>Inicio</a>
+<a href="cuerpo.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M12 8v6M5 10c3 1 11 1 14 0M4 19c3 0 6-2 8-5 2 3 5 5 8 5"></path></svg>Cuerpo</a>
+<a href="comida.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0ZM9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"></path></svg>Comida</a>
+<a href="paquetes.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Paquetes</a>
+</nav>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { min: 24, playing: true }; }
+renderVals() {
+const s = this.state;
+return { min: s.min, now: s.min + ':00', seek: (e) => this.setState({ min: Number(e.target.value) }), playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pausar' : 'Reproducir', toggle: () => this.setState({ playing: !s.playing }) };
+}
+}
+</script>
+</body>
+</html>

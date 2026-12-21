@@ -6,91 +6,80 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Vitta live</title>
-<link rel="icon" href="../img/logo-vitta.png">
-<link rel="apple-touch-icon" href="../img/logo-vitta.png">
+<title>Vitta live · Inicio</title>
+<link rel="icon" href="img/1050587c.png">
+<link rel="apple-touch-icon" href="img/1050587c.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Urbanist:wght@500;600;700&amp;display=swap">
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; background: #F6EEF3; font-family: system-ui, sans-serif; }
-  body { display: flex; align-items: center; justify-content: center; }
-  .device { position: relative; width: min(100vw, calc(100dvh * 390 / 844)); aspect-ratio: 390 / 844; background: #fff; overflow: hidden; }
-  @media (min-width: 700px) {
-    .device { width: 390px; border-radius: 44px; box-shadow: 0 30px 70px rgba(74,33,72,.22), 0 0 0 10px #fff, 0 0 0 11px rgba(74,33,72,.08); }
-  }
-  .screen { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform: translateX(16px); transition: opacity .28s ease, transform .28s ease; }
-  .screen.on { opacity: 1; pointer-events: auto; transform: none; }
-  .screen img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-  .hot { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 18px; }
-  .hot:active { background: rgba(140,47,107,.10); }
-  .hint { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); background: rgba(74,33,72,.92); color: #fff;
-          font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; transition: opacity .4s; pointer-events: none; }
-  .hint.off { opacity: 0; }
+body{margin:0}
+a{color:#4A2148;text-decoration:none}a:hover{color:#8C2F6B}
+button{font-family:inherit;cursor:pointer}
 </style>
+
+<style>
+html{background:#F6EEF3} body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+#screen{width:390px;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(74,33,72,.22),0 0 0 10px #fff,0 0 0 11px rgba(74,33,72,.08)}
+body.phone{display:block;background:#fff} body.phone #screen{zoom:var(--z);border-radius:0;box-shadow:none}
+*{-webkit-tap-highlight-color:transparent}
+body.phone[data-flow=page] nav{position:fixed!important;z-index:5}
+</style>
+<script src="runtime.js"></script>
 </head>
 <body>
-<div class="device" id="device">
-  <!-- Las zonas táctiles se ubican en porcentajes sobre una pantalla de 390 × 844 -->
-  <section class="screen on" id="inicio">
-    <img src="../img/inicio.jpg" alt="Inicio de Vitta">
-  </section>
-  <section class="screen" id="cuerpo">
-    <img src="../img/cuerpo.jpg" alt="Programa de Cuerpo">
-  </section>
-  <section class="screen" id="comida">
-    <img src="../img/comida.jpg" alt="Comida">
-  </section>
-  <section class="screen" id="paquetes">
-    <img src="../img/paquetes.jpg" alt="Paquetes">
-  </section>
-  <section class="screen" id="podcast">
-    <img src="../img/podcast.jpg" alt="Podcast">
-  </section>
-  <div class="hint" id="hint">Tocá los cuadros y la barra de abajo</div>
-</div>
+<div id="screen"></div>
+<template id="screen-tpl">
 
-<script>
-  const W = 390, H = 844;
-  // [x, y, ancho, alto, destino] en píxeles de la pantalla original
-  const nav = [[0,772,97,72,'inicio'],[97,772,98,72,'cuerpo'],[195,772,98,72,'comida'],[293,772,97,72,'paquetes']];
-  const zones = {
-    inicio: [
-      [24,173,165,118,'cuerpo'], [201,173,165,118,'comida'],
-      [24,303,165,118,'paquetes'], [201,303,165,118,'paquetes'],
-      [24,476,342,76,'comida'], [24,606,366,90,'paquetes'], [12,698,366,62,'podcast'], ...nav],
-    cuerpo: [[16,20,52,52,'inicio'], [24,548,342,68,'comida'], ...nav],
-    comida: [[24,282,342,110,'comida'], ...nav],
-    paquetes: [...nav],
-    podcast: [[10,22,58,52,'inicio'], ...nav],
-  };
-  const history = [];
-  function go(id, back) {
-    const cur = document.querySelector('.screen.on');
-    if (cur.id === id) return;
-    if (!back) history.push(cur.id);
-    cur.classList.remove('on');
-    document.getElementById(id).classList.add('on');
-    document.getElementById('hint').classList.add('off');
-  }
-  for (const [screen, list] of Object.entries(zones)) {
-    const el = document.getElementById(screen);
-    for (const [x, y, w, h, to] of list) {
-      const b = document.createElement('button');
-      b.className = 'hot';
-      b.setAttribute('aria-label', 'Ir a ' + to);
-      Object.assign(b.style, { left: x / W * 100 + '%', top: y / H * 100 + '%', width: w / W * 100 + '%', height: h / H * 100 + '%' });
-      b.addEventListener('click', () => go(to));
-      el.appendChild(b);
-    }
-  }
-  // Deslizar hacia la derecha vuelve atrás
-  let sx = null;
-  document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  document.addEventListener('touchend', e => {
-    if (sx === null) return;
-    const dx = e.changedTouches[0].clientX - sx; sx = null;
-    if (dx > 80 && history.length) go(history.pop(), true);
-  });
-  setTimeout(() => document.getElementById('hint').classList.add('off'), 4000);
+<div style="position: relative; width: 390px; height: var(--vh); overflow: hidden; background: #FFFFFF; color: #4A2148; font-family: Urbanist, sans-serif; font-weight: 500">
+<div style="height: var(--vh); box-sizing: border-box; overflow-y: auto; scrollbar-width: none; padding: 22px 0 160px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 24px"><div style="display: flex; align-items: center; gap: 10px"><img src="img/1050587c.png" alt="Logo de Vitta" style="width: 58px; height: 49px; object-fit: contain"><div style="display: flex; flex-direction: column; align-items: center; color: #6B1339; line-height: 1"><span style="font-size: 18px; font-weight: 500; letter-spacing: 0.3em; margin-right: -0.3em">VITTA</span><span style="font-size: 10px; font-weight: 500; letter-spacing: 0.4em; margin-right: -0.4em; margin-top: 3px">live</span></div></div>
+<button aria-label="Buscar" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FBF1F6; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2148" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+</div>
+<h1 style="margin: 12px 24px 0; font-family: 'Gilda Display', serif; font-weight: 400; font-size: 30px; line-height: 36px; text-wrap: balance">¿Cómo te querés cuidar hoy?</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px 24px 0">
+<a href="cuerpo.html" style="position: relative; display: block; height: 118px; border-radius: 24px; overflow: hidden"><img src="img/4a0a9ba4.jpg" alt="Mujer entrenando con mancuernas rosas" style="width: 100%; height: 118px; object-fit: cover; object-position: 50% 47%; display: block"><span style="position: absolute; left: 8px; bottom: 8px; height: 32px; padding: 0 14px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; font-size: 15px; font-weight: 700">Cuerpo</span></a>
+<a href="comida.html" style="position: relative; display: block; height: 118px; border-radius: 24px; overflow: hidden"><img src="img/9fdd3a89.jpg" alt="Bowl de yogur con frambuesas y granola" style="width: 100%; height: 118px; object-fit: cover; display: block"><span style="position: absolute; left: 8px; bottom: 8px; height: 32px; padding: 0 14px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; font-size: 15px; font-weight: 700">Comida</span></a>
+<a href="cuerpo.html" style="position: relative; display: block; height: 118px; border-radius: 24px; overflow: hidden"><img src="img/b0ff2d29.jpg" alt="Mano en mudra sobre la rodilla" style="width: 100%; height: 118px; object-fit: cover; object-position: 50% 50%; display: block"><span style="position: absolute; left: 8px; bottom: 8px; height: 32px; padding: 0 14px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; font-size: 15px; font-weight: 700">Calma</span></a>
+<a href="paquetes.html" style="position: relative; display: block; height: 118px; border-radius: 24px; overflow: hidden"><img src="img/04827811.jpg" alt="Crema natural con rosa y lino rosa" style="width: 100%; height: 118px; object-fit: cover; display: block"><span style="position: absolute; left: 8px; bottom: 8px; height: 32px; padding: 0 14px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; font-size: 15px; font-weight: 700">Belleza natural</span></a>
+</div>
+<h2 style="margin: 20px 24px 0; font-size: 19px; line-height: 24px; font-weight: 700">Gratis hoy</h2>
+<a href="comida.html" style="flex: none; margin: 10px 24px 0; height: 76px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; box-shadow: 0 6px 22px rgba(74,33,72,0.12); padding: 10px 16px 10px 10px; display: flex; align-items: center; gap: 14px"><img src="img/d2adcfc1.jpg" alt="" style="flex: none; width: 56px; height: 56px; border-radius: 16px; object-fit: cover; object-position: 50% 36%"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Bowl de moras</span><span style="font-size: 14px; color: #6E4A69">Receta, 10 min</span></span><span style="height: 32px; padding: 0 14px; border-radius: 16px; background: #8C2F6B; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center">Abrir</span></a>
+<h2 style="margin: 20px 24px 0; font-size: 19px; line-height: 24px; font-weight: 700">Para desbloquear</h2>
+<div style="flex: none; display: flex; gap: 12px; overflow-x: auto; padding: 10px 24px 0; scrollbar-width: none">
+<a href="paquetes.html" style="flex: none; width: 250px; height: 92px; box-sizing: border-box; border-radius: 24px; background: #FBF1F6; padding: 10px 14px 10px 10px; display: flex; align-items: center; gap: 12px"><img src="img/a620bfd5.jpg" alt="" style="flex: none; width: 72px; height: 72px; border-radius: 18px; object-fit: cover"><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 18px; font-weight: 700">Cocina antiinflamatoria</span><span style="font-size: 14px; font-weight: 700; color: #8C2F6B">[PRECIO]</span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C2F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></a>
+<a href="paquetes.html" style="flex: none; width: 250px; height: 92px; box-sizing: border-box; border-radius: 24px; background: #F1E9F8; padding: 10px 14px 10px 10px; display: flex; align-items: center; gap: 12px"><img src="img/178f8bff.jpg" alt="" style="flex: none; width: 72px; height: 72px; border-radius: 18px; object-fit: cover; object-position: 55% 60%"><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 18px; font-weight: 700">Rituales de belleza natural</span><span style="font-size: 14px; font-weight: 700; color: #8C2F6B">[PRECIO]</span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C2F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></a>
+<a href="paquetes.html" style="flex: none; width: 250px; height: 92px; box-sizing: border-box; border-radius: 24px; background: #FBF1F6; padding: 10px 14px 10px 10px; display: flex; align-items: center; gap: 12px"><img src="img/252bce7c.jpg" alt="" style="flex: none; width: 72px; height: 72px; border-radius: 18px; object-fit: cover"><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 18px; font-weight: 700">7 días de calma</span><span style="font-size: 14px; font-weight: 700; color: #8C2F6B">[PRECIO]</span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C2F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></a>
+</div>
+<h2 style="margin: 24px 24px 0; font-size: 19px; line-height: 24px; font-weight: 700">Con quién hablar</h2>
+<div style="flex: none; margin: 10px 24px 0; border-radius: 24px; background: #F1E9F8; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 700">Profesionales elegidas por nosotras</span><span style="font-size: 14px; line-height: 19px; color: #6E4A69">Nutrición, piel y movimiento. Próximamente.</span></div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 84px; height: 62px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 8px 28px rgba(74,33,72,0.16); display: flex; align-items: center; gap: 12px; padding: 0 9px; box-sizing: border-box">
+<a href="podcast.html" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px"><img src="img/cbc9ca46.jpg" alt="" style="flex: none; width: 44px; height: 44px; border-radius: 14px; object-fit: cover"><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">Hablemos de perimenopausia</span><span style="font-size: 13px; color: #6E4A69">Podcast, quedan 18 min</span></span></a>
+<button onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 22px; background: #8C2F6B; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="#FFFFFF"></path></svg></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M4.500 2.500v11l9-5.500Z" fill="#FFFFFF"></path></svg></sc-if>
+</button>
+</div>
+<nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #FFFFFF; border-top: 1px solid #F3E6EE; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 12px; font-weight: 600">
+<a href="./" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #8C2F6B"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#F8E3ED" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-5H9v5H4Z"></path></svg>Inicio</a>
+<a href="cuerpo.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M12 8v6M5 10c3 1 11 1 14 0M4 19c3 0 6-2 8-5 2 3 5 5 8 5"></path></svg>Cuerpo</a>
+<a href="comida.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0ZM9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"></path></svg>Comida</a>
+<a href="paquetes.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #6E4A69"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Paquetes</a>
+</nav>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { playing: false }; }
+renderVals() {
+const s = this.state;
+return {
+playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pausar' : 'Reproducir',
+toggle: () => this.setState({ playing: !s.playing })
+};
+}
+}
 </script>
 </body>
 </html>
