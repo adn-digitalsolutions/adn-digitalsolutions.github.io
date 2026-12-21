@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Vitta live</title>
+<link rel="icon" href="../img/logo-vitta.png">
+<link rel="apple-touch-icon" href="../img/logo-vitta.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #F6EEF3; font-family: system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .device { position: relative; width: min(100vw, calc(100dvh * 390 / 844)); aspect-ratio: 390 / 844; background: #fff; overflow: hidden; }
+  @media (min-width: 700px) {
+    .device { width: 390px; border-radius: 44px; box-shadow: 0 30px 70px rgba(74,33,72,.22), 0 0 0 10px #fff, 0 0 0 11px rgba(74,33,72,.08); }
+  }
+  .screen { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform: translateX(16px); transition: opacity .28s ease, transform .28s ease; }
+  .screen.on { opacity: 1; pointer-events: auto; transform: none; }
+  .screen img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  .hot { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 18px; }
+  .hot:active { background: rgba(140,47,107,.10); }
+  .hint { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); background: rgba(74,33,72,.92); color: #fff;
+          font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; transition: opacity .4s; pointer-events: none; }
+  .hint.off { opacity: 0; }
+</style>
+</head>
+<body>
+<div class="device" id="device">
+  <!-- Las zonas táctiles se ubican en porcentajes sobre una pantalla de 390 × 844 -->
+  <section class="screen on" id="inicio">
+    <img src="../img/inicio.jpg" alt="Inicio de Vitta">
+  </section>
+  <section class="screen" id="cuerpo">
+    <img src="../img/cuerpo.jpg" alt="Programa de Cuerpo">
+  </section>
+  <section class="screen" id="comida">
+    <img src="../img/comida.jpg" alt="Comida">
+  </section>
+  <section class="screen" id="paquetes">
+    <img src="../img/paquetes.jpg" alt="Paquetes">
+  </section>
+  <section class="screen" id="podcast">
+    <img src="../img/podcast.jpg" alt="Podcast">
+  </section>
+  <div class="hint" id="hint">Tocá los cuadros y la barra de abajo</div>
+</div>
+
+<script>
+  const W = 390, H = 844;
+  // [x, y, ancho, alto, destino] en píxeles de la pantalla original
+  const nav = [[0,772,97,72,'inicio'],[97,772,98,72,'cuerpo'],[195,772,98,72,'comida'],[293,772,97,72,'paquetes']];
+  const zones = {
+    inicio: [
+      [24,173,165,118,'cuerpo'], [201,173,165,118,'comida'],
+      [24,303,165,118,'paquetes'], [201,303,165,118,'paquetes'],
+      [24,476,342,76,'comida'], [24,606,366,90,'paquetes'], [12,698,366,62,'podcast'], ...nav],
+    cuerpo: [[16,20,52,52,'inicio'], [24,548,342,68,'comida'], ...nav],
+    comida: [[24,282,342,110,'comida'], ...nav],
+    paquetes: [...nav],
+    podcast: [[10,22,58,52,'inicio'], ...nav],
+  };
+  const history = [];
+  function go(id, back) {
+    const cur = document.querySelector('.screen.on');
+    if (cur.id === id) return;
+    if (!back) history.push(cur.id);
+    cur.classList.remove('on');
+    document.getElementById(id).classList.add('on');
+    document.getElementById('hint').classList.add('off');
+  }
+  for (const [screen, list] of Object.entries(zones)) {
+    const el = document.getElementById(screen);
+    for (const [x, y, w, h, to] of list) {
+      const b = document.createElement('button');
+      b.className = 'hot';
+      b.setAttribute('aria-label', 'Ir a ' + to);
+      Object.assign(b.style, { left: x / W * 100 + '%', top: y / H * 100 + '%', width: w / W * 100 + '%', height: h / H * 100 + '%' });
+      b.addEventListener('click', () => go(to));
+      el.appendChild(b);
+    }
+  }
+  // Deslizar hacia la derecha vuelve atrás
+  let sx = null;
+  document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (dx > 80 && history.length) go(history.pop(), true);
+  });
+  setTimeout(() => document.getElementById('hint').classList.add('off'), 4000);
+</script>
+</body>
+</html>
