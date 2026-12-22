@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:Gilda;src:url(fonts/gilda.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:dark;--noche:#0d1723;--azul:#15243a;--linea:rgba(222,228,236,.18);--vidrio:rgba(33,50,74,.55);--tx:#f4f3ef;--tx2:#b9c0cf;--oro:#dcc08d;--metal:linear-gradient(120deg,#c5a26a,#ecd8ae 48%,#bf9b62)}
+:root{color-scheme:dark;--noche:#020816;--azul:#031430;--linea:rgba(226,222,214,.17);--vidrio:rgba(30,33,41,.74);--tx:#f4f3ef;--tx2:#b9c0cf;--oro:#cfab74;--metal:linear-gradient(120deg,#a8854f,#c9a872 50%,#a17e49)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
 body{margin:0;background:var(--noche);color:var(--tx);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gilda,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(34px,4.400vw,56px)}p{margin:0}img{display:block;max-width:100%}
@@ -21,61 +21,62 @@ svg{flex:none}.btn svg{width:18px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="oro" x1="0" x2="1" y2="1"><stop stop-color="#c5a26a"/><stop offset=".5" stop-color="#ecd8ae"/><stop offset="1" stop-color="#bf9b62"/></linearGradient></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="oro" x1="0" x2="1" y2="1"><stop stop-color="#a8854f"/><stop offset=".5" stop-color="#d9b981"/><stop offset="1" stop-color="#a17e49"/></linearGradient></svg>
 <style>
 header{position:fixed;z-index:9;inset:0 0 auto;transition:background .35s}header .in{display:flex;align-items:center;gap:30px;height:84px}
 header a{text-decoration:none}nav{margin-left:auto;display:flex;gap:32px;align-items:center}nav a:not(.btn):hover{color:var(--oro)}nav .btn{min-height:44px;padding:0 22px}
-.logo{display:flex;align-items:center;gap:14px;font:400 25px/1 Gilda,serif;letter-spacing:.05em;white-space:nowrap}.logo>svg{width:42px}.logo small{display:block;font:400 13px/1 Figtree,sans-serif;letter-spacing:.1em;margin-top:6px;color:#f0dcb0}
-header.solid{background:rgba(12,21,33,.94);border-bottom:1px solid var(--linea)}
+.logo{display:flex;align-items:center;gap:14px;font:400 25px/1 Gilda,serif;letter-spacing:.05em;white-space:nowrap}.logo>svg{width:42px}.logo small{display:block;font:400 13px/1 Figtree,sans-serif;letter-spacing:.1em;margin-top:6px;color:#cfab74}
+header.solid{background:rgba(2,8,22,.94);border-bottom:1px solid var(--linea)}
 @media(max-width:860px){header .in{height:70px}nav a:not(.btn){display:none}.logo{font-size:20px;gap:10px}.logo>svg{width:34px}nav .btn{padding:0 16px}}
 </style>
-<header id="cab"><div class="in"><a class="logo" href="#inicio"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 20 22 4l19 16M8 16v22h28V16" stroke="currentColor" stroke-width="2"/><path d="M13 38a9 9 0 0 1 18 0Z" fill="url(#oro)"/><path d="M22 22v3.500M12.500 26.500l2.200 2.200M31.500 26.500l-2.200 2.200" stroke="#dcc08d" stroke-width="1.800"/></svg><span>Montalvo<small>Inmobiliaria</small></span></a>
+<header id="cab"><div class="in"><a class="logo" href="#inicio"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 20 22 4l19 16M8 16v22h28V16" stroke="currentColor" stroke-width="2"/><path d="M13 38a9 9 0 0 1 18 0Z" fill="url(#oro)"/><path d="M22 22v3.500M12.500 26.500l2.200 2.200M31.500 26.500l-2.200 2.200" stroke="#cfab74" stroke-width="1.800"/></svg><span>Montalvo<small>Inmobiliaria</small></span></a>
 <nav><a href="#propiedades">Propiedades</a><a href="#casa">Destacada</a><a href="#servicios">Servicios</a><a class="btn" href="#visita">Agendar visita</a></nav></div></header>
 <style>
 #inicio{height:680vh;position:relative}
 .esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1a1c26 url(img/inicio.webp) 62% 50%/cover}
 .esc canvas{position:absolute;inset:0;width:100%;height:100%}
-.esc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,21,33,.62),transparent 25%),linear-gradient(0deg,rgba(12,21,33,.9),rgba(12,21,33,.36) 14%,transparent 36%),rgba(12,21,33,.09)}
-.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,21,33,.57),rgba(12,21,33,.22) 40%,transparent 62%)}.t h1,.t>.in>h2{text-shadow:0 2px 26px rgba(12,21,33,.55)}
+.esc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,8,22,.62),transparent 25%),linear-gradient(0deg,rgba(2,8,22,.9),rgba(2,8,22,.36) 14%,transparent 36%),rgba(2,8,22,.09)}
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,8,22,.57),rgba(2,8,22,.22) 40%,transparent 62%)}.t h1,.t>.in>h2{text-shadow:0 2px 26px rgba(2,8,22,.55)}
 .t{position:absolute;z-index:2;inset:auto 0 clamp(36px,9.5vh,110px);opacity:0;pointer-events:none}.t.v{pointer-events:auto}
 .t h1{font-size:clamp(38px,min(6vw,10.4vh),84px);line-height:1.03;max-width:11ch}.t h2{font-size:clamp(40px,6vw,80px);max-width:12ch}
 .t p{font-size:clamp(17px,1.400vw,20px);max-width:36ch;margin-top:18px;color:#e3e4e8}.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.ficha{width:min(300px,100%);padding:20px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(18,31,48,.78);box-shadow:inset 0 1px rgba(255,255,255,.14)}
+.ficha{width:min(300px,100%);padding:20px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(20,22,28,.74);box-shadow:inset 0 1px rgba(255,255,255,.14)}
 .ficha h2{font-size:24px;max-width:none}.ficha p{margin-top:4px;font-size:15px;color:var(--tx2)}
 .dat{display:flex;justify-content:space-between;gap:14px;padding:12px 0;margin:14px 0;border-block:1px solid var(--linea)}.dat span{font-size:14px;color:var(--tx2);line-height:1.35}.dat b{display:block;font:400 19px/1.2 Gilda,serif;color:var(--tx)}
 .pie{display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 25px/1 Gilda,serif}.pie .btn{font:600 15px/1 Figtree,sans-serif;min-height:44px;padding:0 20px}
 .carga{position:absolute;z-index:3;left:0;bottom:0;height:2px;width:100%;background:var(--oro);transform-origin:0 0;transform:scaleX(0);transition:opacity .6s}
-@media(max-width:760px){#inicio{height:560vh}.velo{background:linear-gradient(0deg,rgba(12,21,33,.78),rgba(12,21,33,.45) 34%,transparent 62%)}}
+@media(max-width:760px){#inicio{height:560vh}.velo{background:linear-gradient(0deg,rgba(2,8,22,.78),rgba(2,8,22,.45) 34%,transparent 62%)}}
 .ficha .pie{font-size:20px}.ficha .pie .btn{padding:0 16px}
 </style>
 <section id="inicio" aria-label="Recorrido de la propiedad destacada">
 <div class="esc"><canvas id="cv" role="img" aria-label="Una casa de hormigón se construye sobre la sierra al atardecer, se abre su puerta y el living se amuebla"></canvas><i class="velo" id="velo"></i>
-<div class="t v" data-a="-1" data-b=".07" style="opacity:1"><div class="in"><h1>El lugar donde querés quedarte.</h1><p>Propiedades elegidas una por una. Bajá y recorré la destacada de este mes.</p><div class="fila"><a class="btn" href="#propiedades">Ver propiedades <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
+<div class="t v" data-a="-1" data-b=".07" style="opacity:1"><div class="in"><h1>El lugar donde querés <span class="o">quedarte.</span></h1><p>Casas, pisos y complejos que valen el viaje. Bajá y recorré la destacada de este mes.</p><div class="fila"><a class="btn" href="#propiedades">Ver propiedades <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
 <div class="t" data-a=".31" data-b=".44"><div class="in"><div class="ficha"><h2>Casa Altos del Sol</h2><p>Sierras de Córdoba</p><div class="dat"><span><b>3</b>dormitorios</span><span><b>2</b>baños</span><span><b>286 m²</b>cubiertos</span></div><div class="pie">USD 485.000<a class="btn" href="#casa">Ver ficha</a></div></div></div></div>
 <div class="t" data-a=".53" data-b=".61"><div class="in"><h2>Pasá.</h2></div></div>
 <div class="t" data-a=".93" data-b="2"><div class="in"><h2>¿Te imaginás vivir acá?</h2><div class="fila"><a class="btn" href="#visita">Vení a conocerla <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
 <i id="baja" hidden></i><i class="carga" id="carga"></i></div></section>
 <style>
-#propiedades{padding-block:clamp(56px,7vw,100px) clamp(72px,9vw,130px);background:linear-gradient(180deg,var(--noche),var(--azul))}
+.fondo{background:radial-gradient(ellipse max(46vw,340px) 1150px at 0 88%,#5b462b,rgba(75,58,38,.55) 38%,transparent 72%),radial-gradient(ellipse max(62vw,420px) 1500px at 100% 42%,#041a40,transparent 72%),radial-gradient(ellipse max(60vw,420px) 900px at 100% 100%,#041a3c,transparent 74%),var(--noche)}.o{color:var(--oro)}
+#propiedades{padding-block:clamp(56px,7vw,100px) clamp(72px,9vw,130px)}
 .busca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;margin:38px 0 34px;padding:16px;border:1px solid var(--linea);border-radius:20px;background:var(--vidrio)}
 .busca label{padding:4px 22px;border-right:1px solid var(--linea);font-size:14px;color:var(--tx2)}
-.busca select{display:block;width:100%;min-height:36px;font-size:17px;color:var(--tx);background:transparent;border:0;margin-left:-4px;cursor:pointer}.busca option{background:#15243a}
+.busca select{display:block;width:100%;min-height:36px;font-size:17px;color:var(--tx);background:transparent;border:0;margin-left:-4px;cursor:pointer}.busca option{background:#14171e}
 #cuenta{padding:0 22px;min-width:170px;text-align:center;color:var(--oro)}
 .grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.p{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:20px;overflow:hidden;background:var(--vidrio);transition:border-color .3s}.p:hover{border-color:rgba(220,192,141,.6)}
+.p{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:20px;overflow:hidden;background:var(--vidrio);transition:border-color .3s}.p:hover{border-color:rgba(207,171,116,.6)}
 .p.g{grid-column:span 2}.f{position:relative;flex:1;min-height:250px;overflow:hidden;background:linear-gradient(180deg,#1b2b52,#3b4266 62%,#6d5a63)}.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}.p:hover .f img{transform:scale(1.035)}
-.f>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}.f i{position:absolute;top:16px;left:16px;padding:5px 14px;border-radius:30px;background:rgba(12,21,33,.8);font-style:normal;font-size:14px}
+.f>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}.f i{position:absolute;top:16px;left:16px;padding:5px 14px;border-radius:30px;background:rgba(2,8,22,.8);font-style:normal;font-size:14px}
 .p>div:last-child{padding:22px 24px 24px}.p h3{font-size:25px}.p .z{color:var(--tx2);font-size:16px;margin-top:4px}.p .d{margin-top:12px;font-size:16px}
 .p .pie{margin-top:18px;padding-top:18px;border-top:1px solid var(--linea);font-size:23px}.p .pie button{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:var(--oro);font:500 16px/1 Figtree,sans-serif;cursor:pointer}.p .pie svg{width:18px}
 .nota{font-size:14px;color:var(--tx2);margin-top:22px}
 @media(max-width:980px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.grilla,.busca{grid-template-columns:minmax(0,1fr)}.p.g{grid-column:auto}.busca label{border:0;border-bottom:1px solid var(--linea);padding:12px 8px}#cuenta{padding:16px 0 4px}}
 </style>
-<section id="propiedades"><div class="in"><h2>Propiedades elegidas.</h2>
+<div class="fondo"><section id="propiedades"><div class="in"><h2>Propiedades elegidas. <span class="o" style="display:block">Una por una.</span></h2>
 <div class="busca"><label for="fz">Zona<select id="fz"></select></label><label for="ft">Tipo<select id="ft"></select></label><label for="fp">Precio<select id="fp"><option value="9e9">Cualquiera</option><option value="300000">Hasta USD 300.000</option><option value="500000">Hasta USD 500.000</option></select></label><span id="cuenta" aria-live="polite"></span></div>
 <div class="grilla" id="grilla"></div><p class="nota">Inmobiliaria, propiedades y precios ficticios, creados para esta demostración.</p></div></section>
 <style>
-#casa{background:var(--azul);padding-block:clamp(72px,9vw,130px)}
+#casa{padding-block:clamp(72px,9vw,130px)}
 #casa>.in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}#casa .tx p{margin-top:22px;max-width:52ch;color:#d6d9e1}
 dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}dl div{border-top:1px solid var(--linea);padding:16px 0 32px}dt{font-size:16px;color:var(--tx2)}dd{margin:6px 0 0;font:400 clamp(34px,4.200vw,54px)/1 Gilda,serif}
 .tira{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(40px,5vw,70px);padding-inline:max(calc((100vw - 1240px)/2 + 62px),5vw,18px);scrollbar-width:none}.tira::-webkit-scrollbar{display:none}
@@ -103,18 +104,18 @@ figcaption{display:flex;gap:4px 26px;flex-wrap:wrap;padding-top:16px;color:var(-
 <article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.500"><circle cx="13" cy="14" r="7"/><path d="m18 19 15 15M27 28l4-4M31 32l3-3"/></svg><h3>Vender</h3><p>Fotografía, recorrido digital y una ficha a la altura de tu casa.</p></article>
 <article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M6 34h28M10 34V22h5v12M18 34V14h5v20M26 34V7h5v27"/></svg><h3>Tasar</h3><p>Un valor claro, con los datos que lo explican.</p></article></div></div></section>
 <style>
-#visita{background:linear-gradient(180deg,var(--azul),#1c2f49);padding-block:clamp(72px,9vw,130px)}#visita .in{align-items:center;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}#visita .in>div>p{margin-top:20px;max-width:40ch;color:#d6d9e1}
-.panel{justify-self:end;width:min(480px,100%);padding:26px 28px 22px;border:1px solid var(--linea);border-radius:20px;background:rgba(12,21,33,.5)}fieldset{border:0;margin:0 0 20px;padding:0}legend{font-size:15px;color:var(--tx2);padding:0;margin-bottom:8px}
+#visita{padding-block:clamp(72px,9vw,130px)}#visita .in{align-items:center;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}#visita .in>div>p{margin-top:20px;max-width:40ch;color:#d6d9e1}
+.panel{justify-self:end;width:min(480px,100%);padding:26px 28px 22px;border:1px solid var(--linea);border-radius:20px;background:rgba(24,25,30,.72)}fieldset{border:0;margin:0 0 20px;padding:0}legend{font-size:15px;color:var(--tx2);padding:0;margin-bottom:8px}
 .op{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.op button{min-height:44px;border:1px solid transparent;border-radius:12px;background:none;cursor:pointer;padding:4px 0;font-size:16px;transition:background .25s,border-color .25s}
 #dias{padding-bottom:18px;border-bottom:1px solid var(--linea)}#dias button{min-height:66px;font-size:14px;line-height:1.3;color:var(--tx2)}#dias b{display:block;font:400 25px/1.15 Gilda,serif;color:var(--tx)}
-.op button:hover{background:rgba(255,255,255,.07)}.op button[aria-pressed=true]{border-color:var(--oro);background:rgba(220,192,141,.13);color:var(--oro)}#dias button[aria-pressed=true] b{color:var(--oro)}
+.op button:hover{background:rgba(255,255,255,.07)}.op button[aria-pressed=true]{border-color:var(--oro);background:rgba(207,171,116,.13);color:var(--oro)}#dias button[aria-pressed=true] b{color:var(--oro)}
 #visita #res{margin:0 0 16px;font:400 19px/1.35 Gilda,serif;color:var(--tx);max-width:none}#wa{width:100%;min-height:46px;font-size:16px}
 @media(max-width:760px){#visita .in{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:52px}footer .in{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center}footer p{font-size:15px;color:var(--tx2);max-width:52ch}footer .in>a{margin-left:auto;color:var(--oro)}@media(max-width:760px){footer .in>a{margin-left:0}}
 </style>
 <section id="visita"><div class="in"><div><h2>Vení a verla con tus ojos.</h2><p>Elegí un día y un horario. Si es Casa Altos del Sol, te recomendamos el último turno: es cuando el sol entra al living.</p></div>
 <div class="panel"><fieldset><legend>Día</legend><div class="op" id="dias"></div></fieldset><fieldset><legend>Horario</legend><div class="op" id="horas"></div></fieldset><p id="res" aria-live="polite"></p><a class="btn" id="wa" href="https://wa.me/5493496558392">Pedir por WhatsApp</a><p class="nota" style="margin-top:12px">Demostración: el mensaje le llega a ADN.</p></div></div></section>
-<footer><div class="in"><span class="logo"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 20 22 4l19 16M8 16v22h28V16" stroke="currentColor" stroke-width="2"/><path d="M13 38a9 9 0 0 1 18 0Z" fill="url(#oro)"/><path d="M22 22v3.500M12.500 26.500l2.200 2.200M31.500 26.500l-2.200 2.200" stroke="#dcc08d" stroke-width="1.800"/></svg><span>Montalvo<small>Inmobiliaria</small></span></span><p>Concepto de autor. Diseñado por ADN Digital Solutions.</p><a href="https://instagram.com/adn.digitalsolutions">@adn.digitalsolutions</a></div></footer>
+<footer><div class="in"><span class="logo"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 20 22 4l19 16M8 16v22h28V16" stroke="currentColor" stroke-width="2"/><path d="M13 38a9 9 0 0 1 18 0Z" fill="url(#oro)"/><path d="M22 22v3.500M12.500 26.500l2.200 2.200M31.500 26.500l-2.200 2.200" stroke="#cfab74" stroke-width="1.800"/></svg><span>Montalvo<small>Inmobiliaria</small></span></span><p>Concepto de autor. Diseñado por ADN Digital Solutions.</p><a href="https://instagram.com/adn.digitalsolutions">@adn.digitalsolutions</a></div></footer></div>
 <script>
 {
 const $=i=>document.getElementById(i),N=201,paso=innerWidth<760?2:1,fr=new Array(N),cv=$("cv"),cx=cv.getContext("2d"),ini=$("inicio");
