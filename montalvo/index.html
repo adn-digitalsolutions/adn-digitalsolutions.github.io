@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Inmobiliaria Montalvo</title>
+<meta name="claude:search" content="Sitio web de demostración para una inmobiliaria ficticia de alta gama, en azul noche y dorado suave. Al bajar, una casa de hormigón se construye, se abre la puerta y el living se amuebla. Tiene buscador de propiedades por zona, tipo y precio, tarjetas, galería y un selector de día y horario para pedir una visita por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Gilda;src:url(fonts/gilda.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--noche:#070d1a;--azul:#0c1730;--linea:rgba(214,222,240,.17);--vidrio:rgba(22,33,58,.62);--tx:#f4f3ef;--tx2:#b9c0cf;--oro:#dcc08d;--metal:linear-gradient(120deg,#c5a26a,#ecd8ae 48%,#bf9b62)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:var(--noche);color:var(--tx);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gilda,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(34px,4.400vw,56px)}p{margin:0}img{display:block;max-width:100%}
+a,button,select{color:inherit;font:inherit}:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;border-radius:50px;background:var(--metal);background-size:160%;color:#16130c;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background-position .5s}
+.btn:hover{background-position:100%}.btn.s{background:none;border:1px solid rgba(255,255,255,.45);color:#fff}.btn.s:hover{background:rgba(255,255,255,.12)}
+svg{flex:none}.btn svg{width:18px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="oro" x1="0" x2="1" y2="1"><stop stop-color="#c5a26a"/><stop offset=".5" stop-color="#ecd8ae"/><stop offset="1" stop-color="#bf9b62"/></linearGradient></svg>
+<style>
+header{position:fixed;z-index:9;inset:0 0 auto;transition:background .35s}header .in{display:flex;align-items:center;gap:30px;height:84px}
+header a{text-decoration:none}nav{margin-left:auto;display:flex;gap:32px;align-items:center}nav a:not(.btn):hover{color:var(--oro)}nav .btn{min-height:44px;padding:0 22px}
+.logo{display:flex;align-items:center;gap:14px;font:400 25px/1 Gilda,serif;letter-spacing:.05em;white-space:nowrap}.logo>svg{width:42px}.logo small{display:block;font:400 13px/1 Figtree,sans-serif;letter-spacing:.1em;margin-top:6px;color:#f0dcb0}
+header.solid{background:rgba(7,13,26,.94);border-bottom:1px solid var(--linea)}
+@media(max-width:860px){header .in{height:70px}nav a:not(.btn){display:none}.logo{font-size:20px;gap:10px}.logo>svg{width:34px}nav .btn{padding:0 16px}}
+</style>
+<header id="cab"><div class="in"><a class="logo" href="#inicio"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 20 22 4l19 16M8 16v22h28V16" stroke="currentColor" stroke-width="2"/><path d="M13 38a9 9 0 0 1 18 0Z" fill="url(#oro)"/><path d="M22 22v3.500M12.500 26.500l2.200 2.200M31.500 26.500l-2.200 2.200" stroke="#dcc08d" stroke-width="1.800"/></svg><span>Montalvo<small>Inmobiliaria</small></span></a>
+<nav><a href="#propiedades">Propiedades</a><a href="#casa">Destacada</a><a href="#servicios">Servicios</a><a class="btn" href="#visita">Agendar visita</a></nav></div></header>
+<style>
+#inicio{height:680vh;position:relative}
+.esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1a1c26 url(img/inicio.webp) 62% 50%/cover}
+.esc canvas{position:absolute;inset:0;width:100%;height:100%}
+.esc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,26,.62),transparent 25%),linear-gradient(0deg,rgba(7,13,26,.9),rgba(7,13,26,.36) 14%,transparent 36%),rgba(7,13,26,.09)}
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,26,.57),rgba(7,13,26,.22) 40%,transparent 62%)}.t h1,.t>.in>h2{text-shadow:0 2px 26px rgba(7,13,26,.55)}
+.t{position:absolute;z-index:2;inset:auto 0 clamp(56px,11vh,120px);opacity:0;pointer-events:none}.t.v{pointer-events:auto}
+.t h1{font-size:clamp(44px,6.600vw,92px);max-width:11ch}.t h2{font-size:clamp(40px,6vw,80px);max-width:12ch}
+.t p{font-size:clamp(17px,1.400vw,20px);max-width:36ch;margin-top:18px;color:#e3e4e8}.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ficha{width:min(300px,100%);padding:20px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(14,21,40,.74);box-shadow:inset 0 1px rgba(255,255,255,.14)}
+.ficha h2{font-size:24px;max-width:none}.ficha p{margin-top:4px;font-size:15px;color:var(--tx2)}
+.dat{display:flex;justify-content:space-between;gap:14px;padding:12px 0;margin:14px 0;border-block:1px solid var(--linea)}.dat span{font-size:14px;color:var(--tx2);line-height:1.35}.dat b{display:block;font:400 19px/1.2 Gilda,serif;color:var(--tx)}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 25px/1 Gilda,serif}.pie .btn{font:600 15px/1 Figtree,sans-serif;min-height:44px;padding:0 20px}
+.carga{position:absolute;z-index:3;left:0;bottom:0;height:2px;width:100%;background:var(--oro);transform-origin:0 0;transform:scaleX(0);transition:opacity .6s}
+@media(max-width:760px){#inicio{height:560vh}.velo{background:linear-gradient(0deg,rgba(7,13,26,.78),rgba(7,13,26,.45) 34%,transparent 62%)}}
+.ficha .pie{font-size:20px}.ficha .pie .btn{padding:0 16px}
+</style>
+<section id="inicio" aria-label="Recorrido de la propiedad destacada">
+<div class="esc"><canvas id="cv" role="img" aria-label="Una casa de hormigón se construye sobre la sierra al atardecer, se abre su puerta y el living se amuebla"></canvas><i class="velo" id="velo"></i>
+<div class="t v" data-a="-1" data-b=".07" style="opacity:1"><div class="in"><h1>El lugar donde querés quedarte.</h1><p>Propiedades elegidas una por una. Bajá y recorré la destacada de este mes.</p><div class="fila"><a class="btn" href="#propiedades">Ver propiedades <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
+<div class="t" data-a=".31" data-b=".44"><div class="in"><div class="ficha"><h2>Casa Altos del Sol</h2><p>Sierras de Córdoba</p><div class="dat"><span><b>3</b>dormitorios</span><span><b>2</b>baños</span><span><b>286 m²</b>cubiertos</span></div><div class="pie">USD 485.000<a class="btn" href="#casa">Ver ficha</a></div></div></div></div>
+<div class="t" data-a=".53" data-b=".61"><div class="in"><h2>Pasá.</h2></div></div>
+<div class="t" data-a=".93" data-b="2"><div class="in"><h2>¿Te imaginás vivir acá?</h2><div class="fila"><a class="btn" href="#visita">Vení a conocerla <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
+<i id="baja" hidden></i><i class="carga" id="carga"></i></div></section>
+<style>
+#propiedades{padding-block:clamp(56px,7vw,100px) clamp(72px,9vw,130px);background:linear-gradient(180deg,var(--noche),var(--azul))}
+.busca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;margin:38px 0 34px;padding:16px;border:1px solid var(--linea);border-radius:20px;background:var(--vidrio)}
+.busca label{padding:4px 22px;border-right:1px solid var(--linea);font-size:14px;color:var(--tx2)}
+.busca select{display:block;width:100%;min-height:36px;font-size:17px;color:var(--tx);background:transparent;border:0;margin-left:-4px;cursor:pointer}.busca option{background:#0c1730}
+#cuenta{padding:0 22px;min-width:170px;text-align:center;color:var(--oro)}
+.grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.p{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:20px;overflow:hidden;background:var(--vidrio);transition:border-color .3s}.p:hover{border-color:rgba(220,192,141,.6)}
+.p.g{grid-column:span 2}.f{position:relative;flex:1;min-height:250px;overflow:hidden;background:linear-gradient(180deg,#1b2b52,#3b4266 62%,#6d5a63)}.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}.p:hover .f img{transform:scale(1.035)}
+.f>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}.f i{position:absolute;top:16px;left:16px;padding:5px 14px;border-radius:30px;background:rgba(7,13,26,.8);font-style:normal;font-size:14px}
+.p>div:last-child{padding:22px 24px 24px}.p h3{font-size:25px}.p .z{color:var(--tx2);font-size:16px;margin-top:4px}.p .d{margin-top:12px;font-size:16px}
+.p .pie{margin-top:18px;padding-top:18px;border-top:1px solid var(--linea);font-size:23px}.p .pie button{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:var(--oro);font:500 16px/1 Figtree,sans-serif;cursor:pointer}.p .pie svg{width:18px}
+.nota{font-size:14px;color:var(--tx2);margin-top:22px}
+@media(max-width:980px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grilla,.busca{grid-template-columns:minmax(0,1fr)}.p.g{grid-column:auto}.busca label{border:0;border-bottom:1px solid var(--linea);padding:12px 8px}#cuenta{padding:16px 0 4px}}
+</style>
+<section id="propiedades"><div class="in"><h2>Propiedades elegidas.</h2>
+<div class="busca"><label for="fz">Zona<select id="fz"></select></label><label for="ft">Tipo<select id="ft"></select></label><label for="fp">Precio<select id="fp"><option value="9e9">Cualquiera</option><option value="300000">Hasta USD 300.000</option><option value="500000">Hasta USD 500.000</option></select></label><span id="cuenta" aria-live="polite"></span></div>
+<div class="grilla" id="grilla"></div><p class="nota">Inmobiliaria, propiedades y precios ficticios, creados para esta demostración.</p></div></section>
+<style>
+#casa{background:var(--azul);padding-block:clamp(72px,9vw,130px)}
+#casa>.in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}#casa .tx p{margin-top:22px;max-width:52ch;color:#d6d9e1}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}dl div{border-top:1px solid var(--linea);padding:16px 0 32px}dt{font-size:16px;color:var(--tx2)}dd{margin:6px 0 0;font:400 clamp(34px,4.200vw,54px)/1 Gilda,serif}
+.tira{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(40px,5vw,70px);padding-inline:max(calc((100vw - 1240px)/2 + 62px),5vw,18px);scrollbar-width:none}.tira::-webkit-scrollbar{display:none}
+figure{margin:0;flex:0 0 min(980px,84vw);scroll-snap-align:center}figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
+figcaption{display:flex;gap:4px 26px;flex-wrap:wrap;padding-top:16px;color:var(--tx2)}figcaption b{font:400 23px/1.3 Gilda,serif;color:var(--tx)}
+.fl{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.fl button{width:50px;height:50px;border:1px solid var(--linea);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;color:var(--oro)}.fl button:hover{background:rgba(255,255,255,.08)}.fl svg{width:20px}
+@media(max-width:760px){#casa>.in{grid-template-columns:minmax(0,1fr)}figure img{aspect-ratio:4/3}}
+</style>
+<section id="casa"><div class="in"><div class="tx"><h2>Casa Altos del Sol</h2>
+<p>Tres volúmenes de hormigón apoyados en la ladera. El más chico mira de frente al sol cuando baja; el más grande abre toda una pared de vidrio hacia el jardín.</p>
+<p>Los techos son de madera, el piso es continuo y las aberturas corren por completo. Con la puerta abierta, el living y la sierra son el mismo lugar.</p></div>
+<dl><div><dt>Superficie cubierta</dt><dd>286 m²</dd></div><div><dt>Terreno</dt><dd>1.850 m²</dd></div><div><dt>Dormitorios</dt><dd>3</dd></div><div><dt>Baños</dt><dd>2</dd></div></dl></div>
+<div class="tira" id="tira" tabindex="0" aria-label="Fotos de la casa">
+<figure><img src="img/casa.jpg" alt="Casa de hormigón y vidrio sobre la ladera, al atardecer"><figcaption><b>El jardín</b><span>Pastos nativos y piedra del lugar.</span></figcaption></figure>
+<figure><img src="img/acceso.jpg" alt="Volumen de hormigón con puerta corrediza de vidrio"><figcaption><b>El acceso</b><span>Una corrediza de dos paños que se abre por completo.</span></figcaption></figure>
+<figure><img src="img/living.jpg" alt="Living con sofá color arena, chimenea y vista a las sierras"><figcaption><b>El living</b><span>Chimenea de hormigón y vidrio en dos lados.</span></figcaption></figure></div>
+<div class="in" style="display:block"><div class="fl"><button id="ant" aria-label="Foto anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M17 10H4m5-5-5 5 5 5"/></svg></button><button id="sig" aria-label="Foto siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button></div></div></section>
+<style>
+#servicios{padding-block:clamp(72px,9vw,120px)}#servicios .in>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--linea)}
+#servicios article{padding:34px 34px 6px 0}#servicios article+article{padding-left:34px;border-left:1px solid var(--linea)}#servicios svg{width:40px;color:var(--oro)}#servicios h3{font-size:27px;margin:20px 0 10px}#servicios p{color:var(--tx2);max-width:34ch}
+@media(max-width:760px){#servicios .in>div{grid-template-columns:minmax(0,1fr)}#servicios article,#servicios article+article{padding:28px 0;border-left:0;border-bottom:1px solid var(--linea)}}
+</style>
+<section id="servicios"><div class="in"><h2>De la primera visita a la llave.</h2><div>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M5 19 20 7l15 12M9 16v17h22V16M17 33V23h6v10"/></svg><h3>Comprar</h3><p>Te mostramos pocas propiedades: las que tienen que ver con vos.</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.500"><circle cx="13" cy="14" r="7"/><path d="m18 19 15 15M27 28l4-4M31 32l3-3"/></svg><h3>Vender</h3><p>Fotografía, recorrido digital y una ficha a la altura de tu casa.</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M6 34h28M10 34V22h5v12M18 34V14h5v20M26 34V7h5v27"/></svg><h3>Tasar</h3><p>Un valor claro, con los datos que lo explican.</p></article></div></div></section>
+<style>
+#visita{background:linear-gradient(180deg,var(--azul),#101f42);padding-block:clamp(72px,9vw,130px)}#visita .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}#visita .in>div>p{margin-top:20px;max-width:40ch;color:#d6d9e1}
+.panel{padding:clamp(22px,3vw,36px);border:1px solid var(--linea);border-radius:20px;background:rgba(7,13,26,.5)}fieldset{border:0;margin:0 0 28px;padding:0}legend{font:400 23px/1.3 Gilda,serif;padding:0;margin-bottom:14px}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}.op button{min-height:50px;border:1px solid var(--linea);border-radius:50px;background:none;cursor:pointer;padding:4px 10px}.op button:hover{border-color:var(--oro)}.op button[aria-pressed=true]{background:var(--oro);color:#16130c;border-color:var(--oro);font-weight:600}
+#visita #res{margin:0 0 18px;color:var(--oro);max-width:none}#wa{width:100%}
+@media(max-width:760px){#visita .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:52px}footer .in{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center}footer p{font-size:15px;color:var(--tx2);max-width:52ch}footer .in>a{margin-left:auto;color:var(--oro)}@media(max-width:760px){footer .in>a{margin-left:0}}
+</style>
+<section id="visita"><div class="in"><div><h2>Vení a verla con tus ojos.</h2><p>Elegí un día y un horario. Si es Casa Altos del Sol, te recomendamos el último turno: es cuando el sol entra al living.</p></div>
+<div class="panel"><fieldset><legend>Día</legend><div class="op" id="dias"></div></fieldset><fieldset><legend>Horario</legend><div class="op" id="horas"></div></fieldset><p id="res" aria-live="polite"></p><a class="btn" id="wa" href="https://wa.me/5493496558392">Pedir la visita por WhatsApp</a><p class="nota" style="margin-top:14px">Es una demostración: el mensaje le llega a ADN Digital Solutions.</p></div></div></section>
+<footer><div class="in"><span class="logo"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 20 22 4l19 16M8 16v22h28V16" stroke="currentColor" stroke-width="2"/><path d="M13 38a9 9 0 0 1 18 0Z" fill="url(#oro)"/><path d="M22 22v3.500M12.500 26.500l2.200 2.200M31.500 26.500l-2.200 2.200" stroke="#dcc08d" stroke-width="1.800"/></svg><span>Montalvo<small>Inmobiliaria</small></span></span><p>Concepto de autor. Diseñado por ADN Digital Solutions.</p><a href="https://instagram.com/adn.digitalsolutions">@adn.digitalsolutions</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),N=201,paso=innerWidth<760?2:1,fr=new Array(N),cv=$("cv"),cx=cv.getContext("2d"),ini=$("inicio");
+// scroll -> cuadro, con pausas en la casa terminada y en el living listo
+const K=[[0,0],[.05,0],[.33,68],[.41,70],[.64,134],[.67,136],[.92,200],[1,200]];
+// punto de interés horizontal, para celulares
+const X=[[0,.6],[60,.62],[72,.6],[96,.42],[118,.4],[135,.5],[200,.55]];
+const ip=(T,v)=>{for(let i=1;i<T.length;i++)if(v<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}return T.at(-1)[1]};
+let meta=0,ver=0,ult=-1,listos=0;const total=Math.ceil(N/paso);
+const ok=i=>fr[i]&&fr[i].complete&&fr[i].naturalWidth;
+const cerca=i=>{for(let k=0;k<N;k++){if(ok(i-k))return i-k;if(ok(i+k))return i+k}return -1};
+const dibuja=i=>{const im=fr[i],W=cv.width,H=cv.height,s=Math.max(W/1280,H/720),w=1280*s,h=720*s;let x=W/2-ip(X,i)*w;x=Math.min(0,Math.max(W-w,x));cx.drawImage(im,x,(H-h)/2,w,h)};
+const mide=()=>{const d=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ult=-1};
+const avance=()=>{listos++;$("carga").style.transform=`scaleX(${Math.min(1,listos/total)})`;if(listos>=total)$("carga").style.opacity=0};
+// los cuadros vienen en 8 paquetes intercalados: el primero ya cubre todo el recorrido
+const paquete=async k=>{try{const l=await(await fetch(`data/c${k}.json`)).json();await Promise.all(l.map(([i,b])=>new Promise(r=>{const im=new Image();im.decoding="async";im.onload=im.onerror=()=>{avance();ult=-1;r()};im.src="data:image/webp;base64,"+b;fr[i]=im})))}catch(e){console.warn("paquete",k,e)}};
+(async()=>{await paquete(0);await paquete(4);await Promise.all([2,6].map(paquete));if(paso===1)await Promise.all([1,3,5,7].map(paquete))})();
+const T=[...document.querySelectorAll(".t")].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
+const lee=()=>{const p=Math.min(1,Math.max(0,scrollY/(ini.offsetHeight-innerHeight)));meta=ip(K,p);
+ let v=0;for(const {e,a,b} of T){const o=Math.max(0,Math.min(1,(p-a)/.03,(b-p)/.03));e.style.opacity=o;e.classList.toggle("v",o>.5);if(!e.querySelector(".ficha"))v=Math.max(v,o)}$("velo").style.opacity=.35+.65*v;
+ $("cab").classList.toggle("solid",scrollY>ini.offsetHeight-80)};
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const anda=()=>{ver+=(meta-ver)*(quieto?1:.16);if(Math.abs(meta-ver)<.05)ver=meta;const i=cerca(Math.round(ver));if(i>=0&&i!==ult){dibuja(i);ult=i}requestAnimationFrame(anda)};
+addEventListener("scroll",lee,{passive:true});addEventListener("resize",()=>{mide();lee()});mide();lee();anda();
+// galería
+const tira=$("tira"),va=d=>{const w=tira.querySelector("figure").offsetWidth+18;tira.scrollBy({left:d*w,behavior:quieto?"auto":"smooth"})};
+$("ant").onclick=()=>va(-1);$("sig").onclick=()=>va(1);tira.onkeydown=e=>{if(e.key==="ArrowRight"){va(1);e.preventDefault()}if(e.key==="ArrowLeft"){va(-1);e.preventDefault()}};
+// propiedades: para sumar una foto, completar img
+const P=[
+{n:"Casa Altos del Sol",z:"Sierras de Córdoba",t:"Casa",u:485000,d:"3 dormitorios, 2 baños, 286 m²",img:"img/casa.jpg",g:1},
+{n:"Residencias del Parque",z:"Rosario",t:"Complejo",u:240000,d:"1 a 3 dormitorios, desde 62 m²",img:"img/parque.jpg",alt:"Complejo de piedra clara con pileta y olivos"},
+{n:"Piso Costanera",z:"Rosario",t:"Departamento",u:420000,d:"3 dormitorios, 3 baños, 190 m²",img:"img/costanera.jpg",alt:"Living claro con ventanal al río"},
+{n:"Casa Laguna",z:"Buenos Aires",t:"Casa",u:690000,d:"4 dormitorios, 4 baños, 340 m²",img:"img/laguna.jpg",alt:"Casa blanca y de madera junto a la laguna"},
+{n:"Casa Los Tilos",z:"Buenos Aires",t:"Casa",u:360000,d:"3 dormitorios, 3 baños, 230 m²",img:"img/tilos.jpg",alt:"Casa de ladrillo y madera con jardín, al anochecer"}];
+const pr=n=>"USD "+n.toLocaleString("es-AR"),op=(id,k,x)=>$(id).innerHTML=`<option value="">${x}</option>`+[...new Set(P.map(p=>p[k]))].map(v=>`<option>${v}</option>`).join("");
+op("fz","z","Todas");op("ft","t","Todos");
+const lista=()=>{const z=$("fz").value,t=$("ft").value,m=+$("fp").value,L=P.filter(p=>(!z||p.z===z)&&(!t||p.t===t)&&p.u<=m);
+ $("cuenta").textContent=L.length?L.length+(L.length>1?" propiedades":" propiedad"):"Sin resultados";
+ $("grilla").innerHTML=L.map(p=>`<article class="p${p.g?" g":""}"><div class="f"><img src="${p.img}" alt="${p.alt||p.n}" loading="lazy"><i>${p.t}</i></div><div><h3>${p.n}</h3><p class="z">${p.z}</p><p class="d">${p.d}</p><div class="pie"><span>${p.t==="Complejo"?"Desde ":""}${pr(p.u)}</span><button type="button" data-p="${P.indexOf(p)}">Visitar <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button></div></div></article>`).join("")||"<p>No hay propiedades con esos filtros. Probá con otra zona o precio.</p>"};
+for(const i of ["fz","ft","fp"])$(i).onchange=lista;
+// visita
+const dias=[];for(const d=new Date();dias.length<6;){d.setDate(d.getDate()+1);const f=d.getDate()+"/"+(d.getMonth()+1);if(d.getDay()&&f!=="25/12"&&f!=="1/1")dias.push(d.toLocaleDateString("es-AR",{weekday:"long"})+" "+f)}
+const horas=["10:00","11:30","17:00","18:30","19:30"],el={d:0,h:4,p:0};
+const pinta=()=>{$("dias").innerHTML=dias.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===el.d}">${x}</button>`).join("");$("horas").innerHTML=horas.map((x,i)=>`<button type="button" data-h="${i}" aria-pressed="${i===el.h}">${x}</button>`).join("");
+ $("res").textContent=`${P[el.p].n}: ${dias[el.d]}, a las ${horas[el.h]}.`;$("wa").href="https://wa.me/5493496558392?text="+encodeURIComponent(`¡Hola! Vi la demo de Inmobiliaria Montalvo y quiero visitar ${P[el.p].n} el ${dias[el.d]} a las ${horas[el.h]}.`)};
+$("visita").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.d!==undefined?"d":"h";el[k]=+b.dataset[k];pinta();document.querySelector(`[data-${k}="${el[k]}"]`).focus()});
+$("grilla").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;el.p=+b.dataset.p;pinta();$("visita").scrollIntoView({behavior:quieto?"auto":"smooth"})});
+const h=self.claude?.hot;h?.snapshot?.(()=>({...el,f:["fz","ft","fp"].map(i=>$(i).value)}));const arr=d=>{if(dias[d?.d])el.d=d.d;if(horas[d?.h])el.h=d.h;if(P[d?.p])el.p=d.p;if(d?.f)["fz","ft","fp"].forEach((i,k)=>$(i).value=d.f[k]);lista();pinta()};lista();pinta();h?.ready?.(arr);
+}
+</script>
+</body>
+</html>
