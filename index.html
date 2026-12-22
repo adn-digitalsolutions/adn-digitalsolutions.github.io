@@ -218,6 +218,7 @@
   }
   .laptop .screen.scroll { animation: tour 16s ease-in-out infinite alternate; }
   @keyframes tour { 0%, 8% { background-position: 50% 0; } 92%, 100% { background-position: 50% 100%; } }
+  .laptop .screen-video { width: 100%; height: 100%; display: block; object-fit: cover; }
   .laptop .base {
     height: 16px; margin: 0 -6%; border-radius: 0 0 18px 18px;
     background: linear-gradient(180deg, #2e3c58, #141d31);
@@ -672,6 +673,18 @@
 
         <article class="proj reveal">
           <div class="stage">
+            <div class="laptop"><div class="lid"><div class="screen"><video class="screen-video" src="img/portofino.mp4" poster="img/portofino-poster.jpg" muted loop playsinline preload="none" aria-label="Recorrido por la web de Portofino, del grano de café a la carta"></video></div></div><div class="base"></div></div>
+          </div>
+          <div>
+            <span class="kind concept">Concepto de autor</span>
+            <h3>Portofino</h3>
+            <p>Web para una cafetería italiana. El recorrido empieza en un grano, pasa por la molienda y el espresso, y termina en la carta, con cada bebida como protagonista.</p>
+            <div class="chips"><span>Diseño web</span><span>UX</span><span>Animación con scroll</span></div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="stage">
             <div class="duo">
               <div class="laptop"><div class="lid"><div class="screen scroll" style="background-image:url('img/jump-full.jpg')" role="img" aria-label="Recorrido por la web de Jump Fitness"></div></div><div class="base"></div></div>
               <div class="mobile"><img class="mscreen" src="img/jump-mobile.jpg" alt="Versión de celular de Jump Fitness"></div>
@@ -902,6 +915,19 @@
       btn.querySelector('span').textContent = on ? 'Sonido activado' : 'Activar sonido';
       if (on) { replay(); chime(); }
     });
+  })();
+</script>
+<script>
+  // Videos de los proyectos: se reproducen solo cuando están a la vista
+  (function () {
+    var vids = document.querySelectorAll('.screen-video');
+    if (!vids.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); } else e.target.pause();
+      });
+    }, { threshold: .25 });
+    vids.forEach(function (v) { v.muted = true; io.observe(v); });
   })();
 </script>
 </body>
