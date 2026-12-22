@@ -127,7 +127,7 @@ const ip=(T,v)=>{for(let i=1;i<T.length;i++)if(v<=T[i][0]){const a=T[i-1],b=T[i]
 let meta=0,ver=0,ult=-1,listos=0;const total=Math.ceil(N/paso);
 const ok=i=>fr[i]&&fr[i].complete&&fr[i].naturalWidth;
 const cerca=i=>{for(let k=0;k<N;k++){if(ok(i-k))return i-k;if(ok(i+k))return i+k}return -1};
-const dibuja=i=>{const im=fr[i],W=cv.width,H=cv.height,s=Math.max(W/1280,H/720),w=1280*s,h=720*s;let x=W/2-ip(X,i)*w;x=Math.min(0,Math.max(W-w,x));cx.drawImage(im,x,(H-h)/2,w,h)};
+const dibuja=i=>{const im=fr[i],W=cv.width,H=cv.height,s=Math.max(W/1280,H/720),w=1280*s,h=720*s;let x=W/2-(W>H?.5:ip(X,i))*w;x=Math.min(0,Math.max(W-w,x));cx.drawImage(im,x,(H-h)/2,w,h)};
 const mide=()=>{const d=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ult=-1};
 const avance=()=>{listos++;$("carga").style.transform=`scaleX(${Math.min(1,listos/total)})`;if(listos>=total)$("carga").style.opacity=0};
 // los cuadros vienen en 8 paquetes intercalados: el primero ya cubre todo el recorrido
