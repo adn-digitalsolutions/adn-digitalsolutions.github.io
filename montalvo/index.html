@@ -45,19 +45,13 @@ header.solid{background:rgba(12,21,33,.94);border-bottom:1px solid var(--linea)}
 .dat{display:flex;justify-content:space-between;gap:14px;padding:12px 0;margin:14px 0;border-block:1px solid var(--linea)}.dat span{font-size:14px;color:var(--tx2);line-height:1.35}.dat b{display:block;font:400 19px/1.2 Gilda,serif;color:var(--tx)}
 .pie{display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 25px/1 Gilda,serif}.pie .btn{font:600 15px/1 Figtree,sans-serif;min-height:44px;padding:0 20px}
 .carga{position:absolute;z-index:3;left:0;bottom:0;height:2px;width:100%;background:var(--oro);transform-origin:0 0;transform:scaleX(0);transition:opacity .6s}
-.so{display:none}
-@media(max-width:760px){.so{display:block}#inicio{height:520vh}.esc{--h:min(90vw,45vh);--h:min(90vw,45svh);background:var(--noche)}.esc canvas{inset:70px 0 auto;height:var(--h)}.velo{display:none}
-.esc::after{inset:70px 0 auto;height:var(--h);background:linear-gradient(0deg,var(--noche),transparent 17%),linear-gradient(180deg,var(--noche),transparent 9%)}
-header{background:var(--noche)}.t{inset:calc(70px + var(--h) + 20px) 0 auto}.t h1{font-size:clamp(33px,10vw,44px);max-width:none}.t h2{font-size:clamp(34px,10vw,44px)}.t p{margin-top:12px}.fila{margin-top:22px}.ficha{width:100%;margin-top:-34px}.ficha h2{font-size:25px}}
+@media(max-width:760px){#inicio{height:560vh}.velo{background:linear-gradient(0deg,rgba(12,21,33,.78),rgba(12,21,33,.45) 34%,transparent 62%)}}
 .ficha .pie{font-size:20px}.ficha .pie .btn{padding:0 16px}
 </style>
 <section id="inicio" aria-label="Recorrido de la propiedad destacada">
 <div class="esc"><canvas id="cv" role="img" aria-label="Una casa de hormigón se construye sobre la sierra al atardecer, se abre su puerta y el living se amuebla"></canvas><i class="velo" id="velo"></i>
 <div class="t v" data-a="-1" data-b=".07" style="opacity:1"><div class="in"><h1>El lugar donde querés quedarte.</h1><p>Propiedades elegidas una por una. Bajá y recorré la destacada de este mes.</p><div class="fila"><a class="btn" href="#propiedades">Ver propiedades <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
 <div class="t" data-a=".31" data-b=".44"><div class="in"><div class="ficha"><h2>Casa Altos del Sol</h2><p>Sierras de Córdoba</p><div class="dat"><span><b>3</b>dormitorios</span><span><b>2</b>baños</span><span><b>286 m²</b>cubiertos</span></div><div class="pie">USD 485.000<a class="btn" href="#casa">Ver ficha</a></div></div></div></div>
-<div class="t so" data-a=".09" data-b=".29"><div class="in"><h2>De la ladera nace la casa.</h2></div></div>
-<div class="t so" data-a=".45" data-b=".52"><div class="in"><h2>Acercate.</h2></div></div>
-<div class="t so" data-a=".65" data-b=".91"><div class="in"><h2>Y empieza a ser un hogar.</h2></div></div>
 <div class="t" data-a=".53" data-b=".61"><div class="in"><h2>Pasá.</h2></div></div>
 <div class="t" data-a=".93" data-b="2"><div class="in"><h2>¿Te imaginás vivir acá?</h2><div class="fila"><a class="btn" href="#visita">Vení a conocerla <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div></div></div>
 <i id="baja" hidden></i><i class="carga" id="carga"></i></div></section>
@@ -88,7 +82,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-con
 figure{margin:0;flex:0 0 min(980px,84vw);scroll-snap-align:center}figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 figcaption{display:flex;gap:4px 26px;flex-wrap:wrap;padding-top:16px;color:var(--tx2)}figcaption b{font:400 23px/1.3 Gilda,serif;color:var(--tx)}
 .fl{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.fl button{width:50px;height:50px;border:1px solid var(--linea);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;color:var(--oro)}.fl button:hover{background:rgba(255,255,255,.08)}.fl svg{width:20px}
-@media(max-width:760px){#casa>.in{grid-template-columns:minmax(0,1fr)}figure img{aspect-ratio:3/2}}
+@media(max-width:760px){#casa>.in{grid-template-columns:minmax(0,1fr)}figure img{aspect-ratio:4/3}}
 </style>
 <section id="casa"><div class="in"><div class="tx"><h2>Casa Altos del Sol</h2>
 <p>Tres volúmenes de hormigón apoyados en la ladera. El más chico mira de frente al sol cuando baja; el más grande abre toda una pared de vidrio hacia el jardín.</p>
@@ -127,7 +121,7 @@ const $=i=>document.getElementById(i),N=201,paso=innerWidth<760?2:1,fr=new Array
 // scroll -> cuadro, con pausas en la casa terminada y en el living listo
 const K=[[0,0],[.05,0],[.33,68],[.41,70],[.64,134],[.67,136],[.92,200],[1,200]];
 // punto de interés horizontal, para celulares
-const X=[[0,.55],[30,.68],[72,.68],[96,.46],[118,.42],[135,.54],[200,.56]];
+const X=[[0,.6],[60,.62],[72,.6],[96,.42],[118,.4],[135,.5],[200,.55]];
 const ip=(T,v)=>{for(let i=1;i<T.length;i++)if(v<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}return T.at(-1)[1]};
 let meta=0,ver=0,ult=-1,listos=0;const total=Math.ceil(N/paso);
 const ok=i=>fr[i]&&fr[i].complete&&fr[i].naturalWidth;
@@ -137,11 +131,10 @@ const mide=()=>{const d=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidt
 const avance=()=>{listos++;$("carga").style.transform=`scaleX(${Math.min(1,listos/total)})`;if(listos>=total)$("carga").style.opacity=0};
 // los cuadros vienen en 8 paquetes intercalados: el primero ya cubre todo el recorrido
 const paquete=async k=>{try{const l=await(await fetch(`data/c${k}.json`)).json();await Promise.all(l.map(([i,b])=>new Promise(r=>{const im=new Image();im.decoding="async";im.onload=im.onerror=()=>{avance();ult=-1;r()};im.src="data:image/webp;base64,"+b;fr[i]=im})))}catch(e){console.warn("paquete",k,e)}};
-{const im=new Image();im.onload=()=>{if(!ok(0))fr[0]=im;ult=-1};im.src="img/inicio.webp"}
 (async()=>{await paquete(0);await paquete(4);await Promise.all([2,6].map(paquete));if(paso===1)await Promise.all([1,3,5,7].map(paquete))})();
 const T=[...document.querySelectorAll(".t")].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
 const lee=()=>{const p=Math.min(1,Math.max(0,scrollY/(ini.offsetHeight-innerHeight)));meta=ip(K,p);
- let v=0;for(const {e,a,b} of T){const o=Math.max(0,Math.min(1,(p-a)/.03,(b-p)/.03));e.style.opacity=o;e.classList.toggle("v",o>.5);if(!e.querySelector(".ficha")&&!e.classList.contains("so"))v=Math.max(v,o)}$("velo").style.opacity=.35+.65*v;
+ let v=0;for(const {e,a,b} of T){const o=Math.max(0,Math.min(1,(p-a)/.03,(b-p)/.03));e.style.opacity=o;e.classList.toggle("v",o>.5);if(!e.querySelector(".ficha"))v=Math.max(v,o)}$("velo").style.opacity=.35+.65*v;
  $("cab").classList.toggle("solid",scrollY>ini.offsetHeight-80)};
 const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const anda=()=>{ver+=(meta-ver)*(quieto?1:.16);if(Math.abs(meta-ver)<.05)ver=meta;const i=cerca(Math.round(ver));if(i>=0&&i!==ult){dibuja(i);ult=i}requestAnimationFrame(anda)};
