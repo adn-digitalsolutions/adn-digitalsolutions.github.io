@@ -123,14 +123,17 @@ const prog=()=>cl(-tour.getBoundingClientRect().top/(tour.offsetHeight-innerHeig
 function tick(now){const p=prog();if(p!==cur){cur+=(p-cur)*(calm?1:.13);if(Math.abs(p-cur)<.00012)cur=p;dirty=true}
  if(dirty&&W){dirty=false;frame(mix(path,cur)[1]);const o=1-seg(cur,.012,.05);hero.style.opacity=o;hero.style.visibility=o?'visible':'hidden';const n=1-seg(cur,.965,.998);menu.style.opacity=n;menu.style.visibility=n?'visible':'hidden'}
  requestAnimationFrame(tick)}
-/* carga: 8 archivos, cada uno con un cuadro de cada ocho; en celulares alcanza con la mitad */
-async function load(k){try{for(const {i,webp} of await(await fetch(`cuadros-${k}.json`)).json()){const m=new Image();
+/* carga: los dos primeros archivos traen completa la caída de la tela y un cuadro de cada ocho del resto; los demás van sumando detalle. En celulares alcanza con los cuatro primeros */
+async function load(k){try{for(const {i,webp} of await(await fetch(`cuadros-${k}.json?2`)).json()){const m=new Image();
   await new Promise(r=>{m.onload=()=>{im[i]=m;ok[i]=1;dirty=true;r()};m.onerror=r;m.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(webp),c=>c.charCodeAt(0))],{type:'image/webp'}))});line.style.transform=`scaleX(${++done/goal})`}
  }catch(e){console.error('No se pudo cargar el tramo',k,e)}}
-(async()=>{const small=innerWidth<700,rest=small?[[4],[2,6]]:[[4],[2,6],[1,3,5,7]];if(small)goal=Math.ceil(N/2);await load(0);for(const p of rest)await Promise.all(p.map(load));line.style.opacity=0})();
-/* el botón baja solo, sin apuro, y frena con el auto ya destapado y quieto; si la persona toca o usa la rueda, le devuelve el control */
+(async()=>{const small=innerWidth<700,rest=small?[[2],[3]]:[[2],[3],[4],[5],[6],[7]];if(small)goal=384;await Promise.all([0,1].map(load));for(const p of rest)await Promise.all(p.map(load));line.style.opacity=0})();
+/* el botón pasa el recorrido entero, al ritmo del video, y termina en los colores; si la persona toca o usa la rueda, le devuelve el control. Si la conexión viene lenta, espera a tener los cuadros */
 let auto=0;const stop=()=>auto++;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,stop,{passive:true});
-$('#ver').onclick=e=>{e.preventDefault();const id=++auto,a=scrollY,b=tour.offsetTop+(tour.offsetHeight-innerHeight)*0.1896;if(calm)return scrollTo(0,b);let t0;const go=n=>{if(id!==auto)return;t0??=n;const t=Math.min(1,(n-t0)/5200);scrollTo({top:a+(b-a)*(t<.5?2*t*t:1-2*(1-t)*(1-t)),behavior:'instant'});if(t<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
+$('#ver').onclick=e=>{e.preventDefault();const id=++auto,a=scrollY,b=tour.offsetTop+tour.offsetHeight;if(calm)return scrollTo(0,b);
+ const D=24000,R=.05,V=1/(1-R),pos=t=>t<R?V*t*t/(2*R):t>1-R?1-V*(1-t)*(1-t)/(2*R):V*(t-R/2);let t=0,last;
+ const go=n=>{if(id!==auto)return;const dt=Math.min(50,n-(last??n));last=n;const f=Math.round(mix(path,prog())[1]),listo=[8,16,24].every(k=>{for(let j=f;j<Math.min(N,f+k);j++)if(ok[j])return true;return f>=N-1});
+  if(listo)t=Math.min(1,t+dt/D);scrollTo({top:a+(b-a)*pos(t),behavior:'instant'});if(t<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
 new ResizeObserver(size).observe(cv);size();requestAnimationFrame(tick);
 }
 /* colores: al tocar uno, el nuevo fondo se abre desde ese botón; el auto queda en el mismo lugar */
