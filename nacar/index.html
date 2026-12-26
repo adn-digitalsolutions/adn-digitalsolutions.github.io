@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>NÁCAR Arquitectura</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NÁCAR Arquitectura: del primer dibujo a la casa terminada. Concepto de autor de ADN Digital Solutions.">
+<meta property="og:type" content="website"><meta property="og:title" content="NÁCAR Arquitectura"><meta property="og:description" content="Del primer dibujo a la casa terminada.">
+<meta property="og:url" content="https://adn-digitalsolutions.github.io/nacar/"><meta property="og:image" content="https://adn-digitalsolutions.github.io/nacar/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Marcellus;src:url(marcellus-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:400;src:url(jost-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(jost-latin-500-normal.woff2)}
+@font-face{font-family:"Architects Daughter";src:url(architects-daughter-latin-400-normal.woff2)}
+:root{color-scheme:light;--papel:#f8f5ed;--topo:#7d6f62;--oro:linear-gradient(100deg,#a88149,#c6a067 55%,#b08a52)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--topo);font:400 17px/1.5 Jost,sans-serif}
+#pista{height:650vh}
+#hoja{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+a,button{font:500 14px/1 Jost,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #c6a067;outline-offset:4px}
+.sale{opacity:0;visibility:hidden}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:26px clamp(20px,3.6vw,56px);transition:color .5s,background .5s,transform .45s cubic-bezier(.3,.7,.2,1)}
+.foto{color:#fff}
+header b{transition:opacity .5s;font:400 30px/1 Marcellus,serif;letter-spacing:.08em}
+header b small{display:block;margin-top:7px;font:400 14px/1 Jost;letter-spacing:.17em}
+nav{display:flex;gap:clamp(18px,2.2vw,34px);margin:0 auto}
+nav a{padding:15px 0;border-bottom:1px solid transparent;transition:border .3s}nav a:hover,nav .act{border-color:currentColor}
+.oro{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:3px;background:var(--oro);color:#fff;box-shadow:0 8px 26px rgba(110,80,40,.22);transition:filter .3s}.oro:hover{filter:brightness(1.08)}
+#salta{position:absolute;right:clamp(20px,3.6vw,56px);padding:15px 0;border-bottom:1px solid currentColor}#salta.sale,#bm{display:none}
+.vid{border:1px solid rgba(255,255,255,.42);border-radius:4px;background:linear-gradient(140deg,rgba(255,255,255,.26),rgba(255,255,255,.08));backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15)}
+#pie{position:absolute;left:0;right:0;bottom:0;padding:120px clamp(20px,3.6vw,56px) clamp(28px,5vh,48px);display:flex;justify-content:flex-end;color:#fff;pointer-events:none}
+h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.ficha{pointer-events:auto;position:relative;width:264px;padding:8px;border-radius:20px;background:linear-gradient(150deg,rgba(74,128,138,.42),rgba(60,112,122,.52));display:grid;grid-template-columns:1fr auto;align-items:center;color:#fff;letter-spacing:0;text-transform:none}
+.fotos{grid-column:1/-1;position:relative;height:150px;border-radius:14px;overflow:hidden}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pasa 18s infinite}.fotos img:nth-child(2){animation-delay:6s}.fotos img:nth-child(3){animation-delay:12s}.fotos img:first-child{opacity:1}
+@keyframes pasa{0%{opacity:0;transform:scale(1)}6%,39%{opacity:1}45%,100%{opacity:0;transform:scale(1.1)}}
+.dato{padding:11px 6px 7px 8px;font:400 15px/1.35 Jost,sans-serif}.dato b{display:block;font:400 20px/1.2 Marcellus,serif}
+.ficha .oro{width:42px;min-height:42px;padding:0;border-radius:50%;box-shadow:none;margin-right:4px}
+h2,h3{margin:0;font-family:Marcellus,serif;font-weight:400;color:#5d5147}h2{font-size:clamp(38px,5.4vw,92px);line-height:1.04}h3{font-size:clamp(32px,3.2vw,52px);line-height:1.1}
+.dentro{position:relative;height:100vh;height:100svh;overflow:hidden}.dentro img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}#casa,#proyectos,#pinar{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4vh,40px);padding:clamp(112px,16vh,150px) clamp(20px,3.6vw,56px) clamp(16px,3vh,40px)}#casa h2,#proyectos h2,#pinar h2{font-size:clamp(34px,3.6vw,60px)}
+.linea{display:flex;gap:16px}.linea figure{flex:1 1 0;margin:0;transition:flex-grow .7s cubic-bezier(.3,.7,.2,1)}.linea img{display:block;width:100%;height:clamp(260px,49vh,600px);object-fit:cover;border-radius:18px}.linea img{cursor:pointer}.linea figcaption{margin-top:8px;min-height:118px}
+.linea button{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 2px;font:400 23px/1.2 Marcellus,serif;letter-spacing:0;text-transform:none;color:#5d5147}
+.linea button::before,.linea button::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:rgba(125,111,98,.28)}.linea button::after{background:#b08a52;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.linea svg{color:#a07a43;transition:transform .5s cubic-bezier(.3,.7,.2,1)}.linea .abre button::after{transform:none}.linea .abre svg{transform:rotate(180deg)}
+.des{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .7s cubic-bezier(.3,.7,.2,1),opacity .5s,visibility .7s}.abre .des{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s,.15s,0s}
+.des p{overflow:hidden;margin:0;width:min(300px,100%);font-size:17px;line-height:1.5;color:#6b5e52}.des p::before{content:"";display:block;height:14px}
+@media(hover:hover) and (min-width:761px){.linea figure:hover{flex-grow:1.4}.linea figure:hover svg{transform:translateY(3px)}.linea .abre:hover svg{transform:rotate(180deg)}}
+@media(min-width:761px){.linea .abre,.linea .abre:hover{flex-grow:2.1}}
+#v-pista{height:600vh}#v-hoja{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#v-hoja h2{position:absolute;right:clamp(20px,3.6vw,56px);top:clamp(112px,17vh,150px);font-size:clamp(34px,3.6vw,60px)}
+.rot{position:absolute;left:0;top:0;margin:0;opacity:0;font-size:16px;line-height:1.35;color:#6b5e52}.rot b{display:block;font:400 22px/1.2 Marcellus,serif;color:#5d5147}.rot::before{content:"";position:absolute;left:0;top:14px;width:104px;height:1px;background:#b08a52}.rot{padding-left:118px;margin-top:-14px}
+.claro.escena{background:none;color:#fff}#cta{transition:opacity .4s,visibility .4s,filter .3s}.escena #cta{opacity:0!important;visibility:hidden}.claro{background:rgba(248,245,237,.97);color:#5d5147}
+.duo img{height:clamp(260px,50vh,660px)}.duo figcaption{min-height:112px}.duo button{min-height:62px;font-size:26px}.duo small{margin-left:14px;font:400 16px/1.2 Jost,sans-serif;color:#7d6f62}.duo .des p{width:min(460px,100%)}.des a{font:inherit;letter-spacing:0;text-transform:none;color:#8a6432;border-bottom:1px solid #b08a52;padding:4px 0;white-space:nowrap}
+#estudio,#contacto{min-height:100vh;min-height:100svh;display:flex;align-items:stretch;gap:clamp(28px,4.4vw,76px);padding:clamp(112px,16vh,140px) clamp(20px,3.6vw,56px) clamp(24px,5vh,48px)}
+#estudio h2,#contacto h2{font-size:clamp(34px,3.6vw,60px)}.txt{flex:0 1 420px;align-self:center}.ent{margin:16px 0 22px;font-size:18px;max-width:34ch;color:#6b5e52}
+.paso button{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0;font:400 26px/1.2 Marcellus,serif;letter-spacing:0;text-transform:none;color:#5d5147;border-top:1px solid rgba(125,111,98,.28)}.paso svg{color:#a07a43;transition:transform .5s cubic-bezier(.3,.7,.2,1)}.paso.abre svg{transform:rotate(180deg)}.paso.abre button{border-color:#b08a52}.paso .des p{width:min(380px,100%)}.paso .des p::before{height:0}.paso .des p::after{content:"";display:block;height:18px}
+.tres{position:relative;flex:1 1 0;min-height:clamp(300px,60vh,720px);border-radius:20px;overflow:hidden}.tres img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;opacity:0;transition:opacity 1s}.tres img.si{opacity:1}.tres img:nth-child(2){object-position:46% 50%}
+#contacto>video{flex:1 1 0;width:0;min-height:0;object-fit:cover;object-position:64% 50%;border-radius:20px}#idea{flex:0 1 500px;align-self:center}#idea h2{margin-bottom:22px}
+#idea>label{display:block;margin-bottom:16px;font-size:16px;color:#6b5e52}#idea input:not([type=radio]),#idea textarea{display:block;width:100%;padding:8px 0;border:0;border-bottom:1px solid rgba(125,111,98,.45);border-radius:0;background:none;font:400 18px/1.4 Jost,sans-serif;color:#4f443b;resize:none}#idea input:focus,#idea textarea:focus{outline:0;border-color:#b08a52;box-shadow:0 1px 0 #b08a52}
+.op{margin:0 0 16px;padding:0;border:0;display:flex;flex-wrap:wrap;gap:6px 26px}.op legend{padding:0 0 4px;font-size:16px;color:#6b5e52}.op label{position:relative;cursor:pointer}.op input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.op span{display:block;padding:9px 0;font:400 20px/1.2 Marcellus,serif;color:#7d6f62;border-bottom:1px solid transparent}.op input:checked+span{color:#5d5147;border-color:#b08a52}.op input:focus-visible+span{outline:2px solid #5d5147;outline-offset:4px}
+#cocina{margin:0 0 16px;font-size:16px;color:#6b5e52}#idea .oro{min-width:170px}#listo{margin:14px 0 0;font-size:17px;color:#5d5147}#listo:empty{display:none}
+#fin{position:absolute;z-index:2;right:clamp(20px,3.6vw,56px);top:clamp(104px,15vh,160px);bottom:clamp(28px,6.5vh,60px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;pointer-events:none;text-align:right;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1),visibility .7s}.llego #fin{opacity:1;visibility:visible;transform:none}
+.llego #fin .oro{pointer-events:auto}.gran{margin:0 0 clamp(18px,3.4vh,34px);font:400 clamp(40px,4.9vw,86px)/1 Marcellus,serif;color:#fff}
+.lapiz{display:block;margin-top:.42em;font:400 .54em/1.25 "Architects Daughter",cursive;color:#4b3b30;letter-spacing:.01em}.lapiz i{display:inline-block;font-style:normal;white-space:nowrap;padding:.1em .1em .1em 0;filter:url(#grafito);-webkit-mask:linear-gradient(90deg,transparent var(--b),#000 calc(var(--b) + 6%),#000 calc(var(--a) - 1.5%),transparent var(--a));mask:linear-gradient(90deg,transparent var(--b),#000 calc(var(--b) + 6%),#000 calc(var(--a) - 1.5%),transparent var(--a));--a:0%;--b:-7%}
+@property --a{syntax:"<percentage>";inherits:false;initial-value:0%}@property --b{syntax:"<percentage>";inherits:false;initial-value:-7%}
+#v-hoja.llego .lapiz i{animation:lapiz 11s infinite}@keyframes lapiz{0%{--a:0%;--b:-7%;animation-timing-function:cubic-bezier(.35,.1,.6,.95)}15%{--a:102%;--b:-7%}84%{--a:102%;--b:-7%;animation-timing-function:cubic-bezier(.4,0,.5,1)}96%,100%{--a:102%;--b:102%}}
+
+#simulador{background:#e2ddd3}#mq{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}#mq-hoja{position:relative;height:100vh;height:100svh;overflow:hidden}#mq-hoja h2{position:absolute;left:clamp(20px,3.6vw,56px);bottom:clamp(28px,6vh,56px);font-size:clamp(36px,4vw,66px)}
+#elegi{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,3.4vw,56px);padding:clamp(112px,15vh,140px) clamp(20px,3.6vw,56px) clamp(24px,5vh,48px)}
+.sala{position:relative;flex:0 1 calc((100vh - 170px)*1.79);aspect-ratio:1376/768;border-radius:20px;overflow:hidden}.sala img{position:absolute;inset:0;width:100%;height:100%;display:block}.capa{opacity:0;transition:opacity .8s}.capa.si{opacity:1}
+.mat{flex:1 1 250px;max-width:400px}.mat h3{font-size:clamp(28px,2.2vw,36px);margin-bottom:clamp(14px,3vh,28px);text-wrap:balance}
+.mat fieldset{position:relative;margin:0;padding:clamp(10px,2vh,18px) 0 clamp(14px,2.4vh,22px);border:0;border-top:1px solid rgba(125,111,98,.28)}.mat legend{float:left;padding:0;font:400 21px/1.3 Marcellus,serif;color:#5d5147}.mat output{float:right;font-size:16px;line-height:1.7;color:#6b5e52}
+.mues{clear:both;display:flex;gap:14px;padding-top:12px}.mues label{position:relative;width:54px;height:54px;cursor:pointer}.mues input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.mues i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px rgba(125,111,98,.22);transition:box-shadow .35s}
+.mues label:hover i{box-shadow:0 0 0 3px var(--papel),0 0 0 4px rgba(176,138,82,.6)}.mues input:checked+i{box-shadow:0 0 0 4px var(--papel),0 0 0 5.5px #b08a52}.mues input:focus-visible+i{outline:2px solid #5d5147;outline-offset:8px}
+.mat button{padding:16px 0;color:#6b5e52;border-top:1px solid rgba(125,111,98,.28);width:100%;text-align:left}.mat button:hover{color:#8a6432}
+@media(max-width:1000px){#elegi{flex-direction:column;align-items:stretch;min-height:0;padding:96px 0 56px}.sala{flex:none;width:100%;border-radius:0}.mat{flex:none;padding:0 20px}}
+[hidden]{display:none!important}.vista{animation:entra .7s both}.vista[data-v=inicio]{animation:none}@keyframes entra{from{opacity:0}}
+.sig{display:flex;justify-content:space-between;align-items:center;margin:0 clamp(20px,3.6vw,56px);padding:clamp(30px,6vh,56px) 0 clamp(36px,7vh,64px);border-top:1px solid rgba(125,111,98,.28);font:400 clamp(28px,3vw,48px)/1.15 Marcellus,serif;letter-spacing:0;text-transform:none;color:#5d5147}.sig svg{color:#a07a43;transition:transform .5s cubic-bezier(.3,.7,.2,1)}.sig:hover svg{transform:translateX(8px)}
+#baja{position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;pointer-events:none;font:17px "Architects Daughter",cursive}
+@media(max-width:1200px){#bm{display:block;margin-left:auto;padding:15px 0}#bm.sale{display:none}#bm+*{margin-left:0}header .oro{display:none}nav{position:absolute;top:84px;right:20px;flex-direction:column;gap:4px;padding:14px 26px;margin:0;display:none}nav.ab{display:flex;background:rgba(248,245,237,.97);color:#5d5147;border-radius:16px}}
+@media(max-width:760px){#cierre img{object-position:71% 50%}#fin{left:20px;right:20px;top:104px;text-align:left;justify-content:flex-start;align-items:flex-start;gap:6px}.gran{font-size:42px}.lapiz{font-size:28px;margin-top:.7em;color:#3d2f26}#estudio,#contacto{flex-direction:column;padding:110px 20px 56px;min-height:0}.txt,#idea{flex:none;align-self:stretch}.tres{flex:none;min-height:0;height:62vw;order:-1}#contacto>video{flex:none;width:100%;height:50vw}#casa,#proyectos,#pinar{min-height:0;padding:110px 0 56px}#casa h2,#proyectos h2,#pinar h2{padding:0 20px}.linea{overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px;scroll-padding:20px;scrollbar-width:none}.linea figure{flex:0 0 74%;scroll-snap-align:start}.linea img{height:104vw;max-height:60vh}.duo{flex-direction:column;overflow:visible;gap:28px}.linea.duo figure{flex:none}.duo img{height:62vw}.duo figcaption{min-height:0}#v-hoja h2{right:auto;left:20px;top:104px}#mq-hoja{height:auto;padding-top:104px}#mq-hoja h2{position:static;padding:0 20px 24px}#mq{height:auto;aspect-ratio:5/4;object-position:44% 50%}#simulador{background:var(--papel)}.rot{top:auto;bottom:24px;height:76px;margin:0;padding:10px 0 0;width:29%;font-size:14px;border-top:1px solid #b08a52}.rot b{font-size:18px}.rot::before{display:none}#v-r2{left:5%}#v-r1{left:36%}#v-r0{left:67%}#v-pista{height:520vh}header{padding:20px}#pie{padding:0 16px 16px}.ficha{width:172px;border-radius:17px}.fotos{height:80px;border-radius:11px}.dato{padding:8px 4px 5px 6px;font-size:14px}.dato b{font-size:16px}.ficha .oro{display:none}}
+@media(prefers-reduced-motion:reduce){.fotos img{animation:none}*,.vista{transition:none!important;animation:none!important}.lapiz i{--a:102%}#v-hoja.llego .lapiz i{animation:none!important}}
+</style></head><body>
+<header id="cab"><b>NÁCAR<small>Arquitectura</small></b>
+<nav id="menu" class="sale"><a class="act" href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#casa">La casa por dentro</a><a href="#espacio">Diseñá tu espacio</a><a href="#estudio">Estudio</a></nav>
+<a id="cta" class="oro sale" href="#contacto">Contanos tu idea</a>
+<button id="bm" class="sale" aria-expanded="false" aria-controls="menu">Menú</button>
+<button id="salta">Saltar intro</button></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grafito" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="1.6" result="t"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.15" result="m"/><feComposite in="t" in2="m" operator="in"/></filter></svg><main><div class="vista" data-v="inicio"><div id="pista"><div id="hoja">
+<canvas id="gl" role="img" aria-label="Una casa blanca frente al mar que pasa de plano a dibujo a lápiz a la casa real, donde se encienden luces doradas"></canvas>
+<canvas id="plano" aria-hidden="true"></canvas>
+<div id="pie" class="sale"><h1>NÁCAR Arquitectura, casas con luz propia</h1><a class="vid ficha" href="#casa"><span class="fotos" aria-hidden="true"><img src="foto_living.jpg" alt=""><img src="foto_pileta.jpg" alt=""><img src="foto_dormitorio.jpg" alt=""></span><span class="dato"><b>Casas con luz propia</b>190 m² frente al mar</span><i class="oro" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a></div>
+<p id="baja">Bajá para dibujar la casa</p>
+</div></div>
+<section id="casa"><h2>La casa por dentro</h2><div class="linea" role="group" aria-label="Ambientes de la casa">
+<figure><img src="living.jpg" alt="Living y comedor abiertos a la terraza y al mar" style="object-position:46% 50%"><figcaption><button aria-expanded="false" aria-controls="t-living">Living<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-living"><p>Se abre entero sobre la terraza. Desde la mesa, el agua queda a pocos pasos.</p></div></figcaption></figure>
+<figure><img src="cocina.jpg" alt="Cocina con isla de travertino, campana clara y vista a la piscina" style="object-position:50% 50%"><figcaption><button aria-expanded="false" aria-controls="t-cocina">Cocina<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-cocina"><p>Una isla de travertino para cocinar acompañado, con el mar a un costado.</p></div></figcaption></figure>
+<figure><img src="dormitorio.jpg" alt="Dormitorio principal con la cama frente al mar" style="object-position:36% 50%"><figcaption><button aria-expanded="false" aria-controls="t-dormitorio">Dormitorio<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-dormitorio"><p>En la planta alta, con el mar de frente y la última luz de la tarde sobre la cama.</p></div></figcaption></figure>
+<figure><img src="pileta.jpg" alt="La piscina infinita a ras del agua, con la casa encendida al atardecer" style="object-position:38% 50%"><figcaption><button aria-expanded="false" aria-controls="t-piscina">Piscina<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-piscina"><p>Doce metros de borde infinito. El agua termina justo donde empieza el mar.</p></div></figcaption></figure></div></section>
+<section id="v-pista"><div id="v-hoja"><canvas id="v-gl" role="img" aria-label="El dibujo de la casa se despega del plano y se abre por pisos"></canvas><canvas id="v-tres" aria-hidden="true"></canvas>
+<h2 id="v-tit">Piso por piso</h2><p class="rot" id="v-r2"><b>Planta alta</b>Dormitorio principal</p><p class="rot" id="v-r1"><b>Planta baja</b>Living y comedor</p><p class="rot" id="v-r0"><b>Afuera</b>Piscina infinita</p><div id="fin"><p class="gran">Imaginá tu casa.<span class="lapiz"><i>Nosotros la dibujamos.</i></span></p><a class="oro" href="#contacto">Contanos tu idea</a></div></div></section>
+
+</div>
+<div class="vista" data-v="proyectos" hidden><section id="proyectos"><h2>Proyectos</h2><div class="linea duo" role="group" aria-label="Casas de NÁCAR">
+<figure><img src="casa.jpg" alt="Casa blanca frente al mar con piscina infinita al atardecer" style="object-position:30% 50%"><figcaption><button aria-expanded="false" aria-controls="t-mar"><span>Casa Nácar<small>Frente al mar</small></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-mar"><p>Dos plantas abiertas al agua, 190 m² y una piscina que termina en el horizonte. <a href="#casa">Verla por dentro</a></p></div></figcaption></figure>
+<figure><img src="bosque.jpg" alt="Casa oscura de forma triangular entre pinos altos, con luces doradas" style="object-position:52% 18%"><figcaption><button aria-expanded="false" aria-controls="t-pinar"><span>Casa Pinar<small>En el bosque</small></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-pinar"><p>Escondida en el corazón de un bosque de pinos, con balcones llenos de verde y luz cálida en cada borde. <a href="#pinar">Verla por dentro</a></p></div></figcaption></figure>
+</div></section></div>
+<div class="vista" data-v="pinar" hidden><section id="pinar"><h2>Casa Pinar</h2><div class="linea duo" role="group" aria-label="Casa Pinar por fuera y por dentro">
+<figure><img src="pinar_living.jpg" alt="Living moderno con pared de listones antracita, chimenea encendida y ventanales al bosque" style="object-position:62% 50%"><figcaption><button aria-expanded="false" aria-controls="t-pliving"><span>Living<small>Con el fuego prendido</small></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-pliving"><p>Un ventanal entero hacia los pinos y una chimenea larga para quedarse hasta tarde.</p></div></figcaption></figure>
+<figure><img src="pinar_dormitorio.jpg" alt="Dormitorio con pared de listones antracita, cama baja y salida al balcón entre los pinos" style="object-position:26% 50%"><figcaption><button aria-expanded="false" aria-controls="t-pdorm"><span>Dormitorio<small>Con salida al balcón</small></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-pdorm"><p>Lino crema, luz baja y el bosque del otro lado del vidrio.</p></div></figcaption></figure>
+<figure><img src="bosque.jpg" alt="Casa Pinar entre los pinos, con luces doradas en los bordes" style="object-position:52% 18%"><figcaption><button aria-expanded="false" aria-controls="t-pafuera"><span>Afuera<small>Entre los pinos</small></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-pafuera"><p>Balcones llenos de verde, terraza de madera y un sendero de piedra que llega desde el bosque.</p></div></figcaption></figure>
+</div></section><a class="sig" href="#proyectos"><span>Todos los proyectos</span><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 15h21M17.5 7.5 25 15l-7.5 7.5"/></svg></a></div>
+<div class="vista" data-v="espacio" hidden><section id="simulador"><div id="mq-hoja"><video id="mq" src="maqueta.mp4" poster="maqueta.jpg" muted playsinline preload="auto" aria-label="Maqueta blanca de la casa con su piscina, vista desde una cámara que sube"></video><h2>Diseñá<br>tu espacio</h2></div></section>
+<section id="elegi"><div class="sala"><img src="cocina_sim.jpg" alt="La cocina con los materiales elegidos" loading="lazy"><img class="capa" id="c-isla-marmol" src="isla-marmol.webp" alt="" loading="lazy"><img class="capa" id="c-isla-arena" src="isla-arena.webp" alt="" loading="lazy"><img class="capa" id="c-mue-blanco" src="mue-blanco.webp" alt="" loading="lazy"><img class="capa" id="c-mue-salvia" src="mue-salvia.webp" alt="" loading="lazy"><img class="capa" id="c-ban-durazno" src="ban-durazno.webp" alt="" loading="lazy"><img class="capa" id="c-ban-turquesa" src="ban-turquesa.webp" alt="" loading="lazy"></div>
+<form class="mat"><h3>Elegí los materiales de tu cocina</h3>
+<fieldset><legend>Isla</legend><output id="o-isla">Travertino</output><div class="mues"><label title="Travertino"><input type="radio" name="isla" value="" data-n="Travertino" aria-label="Travertino" checked><i style="background:repeating-linear-gradient(174deg,#dcc8ab 0 5px,#d3bc9c 7px,#e2d1b8 11px)"></i></label><label title="Mármol blanco"><input type="radio" name="isla" value="isla-marmol" data-n="Mármol blanco" aria-label="Mármol blanco"><i style="background:linear-gradient(118deg,transparent 38%,#bdb8b1 40%,transparent 43%),linear-gradient(152deg,transparent 62%,#cfcac3 63.5%,transparent 66%),#f3f0eb"></i></label><label title="Piedra arena"><input type="radio" name="isla" value="isla-arena" data-n="Piedra arena" aria-label="Piedra arena"><i style="background:linear-gradient(140deg,#bda68b,#a99176)"></i></label></div></fieldset>
+<fieldset><legend>Muebles</legend><output id="o-mue">Madera clara</output><div class="mues"><label title="Madera clara"><input type="radio" name="mue" value="" data-n="Madera clara" aria-label="Madera clara" checked><i style="background:repeating-linear-gradient(92deg,#dcb686 0 4px,#cfa673 6px,#d8b081 9px)"></i></label><label title="Blanco cálido"><input type="radio" name="mue" value="mue-blanco" data-n="Blanco cálido" aria-label="Blanco cálido"><i style="background:linear-gradient(140deg,#f8f4ec,#e9e2d5)"></i></label><label title="Verde salvia"><input type="radio" name="mue" value="mue-salvia" data-n="Verde salvia" aria-label="Verde salvia"><i style="background:linear-gradient(140deg,#a9ac8b,#8f9474)"></i></label></div></fieldset>
+<fieldset><legend>Banquetas</legend><output id="o-ban">Crema</output><div class="mues"><label title="Crema"><input type="radio" name="ban" value="" data-n="Crema" aria-label="Crema" checked><i style="background:linear-gradient(140deg,#e8dccb,#d3c3ac)"></i></label><label title="Durazno"><input type="radio" name="ban" value="ban-durazno" data-n="Durazno" aria-label="Durazno"><i style="background:linear-gradient(140deg,#eab197,#d9947a)"></i></label><label title="Turquesa suave"><input type="radio" name="ban" value="ban-turquesa" data-n="Turquesa suave" aria-label="Turquesa suave"><i style="background:linear-gradient(140deg,#a1c9c5,#7fadab)"></i></label></div></fieldset>
+<button type="reset">Volver al original</button></form></section>
+<a class="sig" href="#casa"><span>La casa por dentro</span><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 15h21M17.5 7.5 25 15l-7.5 7.5"/></svg></a></div>
+<div class="vista" data-v="estudio" hidden><section id="estudio"><div class="txt"><h2>Del papel<br>a la llave</h2><p class="ent">NÁCAR es un estudio de arquitectura en el que diseñamos y construimos cada proyecto cuidando el detalle, el confort y la calidad, a la medida de quien lo va a vivir.</p><div class="paso abre"><button aria-expanded="true" aria-controls="t-dibujo">El dibujo<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-dibujo"><p>Escuchamos cómo vivís y lo pasamos a lápiz. La primera casa siempre entra en una hoja.</p></div></div><div class="paso"><button aria-expanded="false" aria-controls="t-maqueta">La maqueta<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-maqueta"><p>La vemos en volumen antes de construirla: por dónde entra el sol, qué se ve desde cada ventana.</p></div></div><div class="paso"><button aria-expanded="false" aria-controls="t-obra">La casa<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3v12M4.5 10.5 9 15l4.5-4.5"/></svg></button><div class="des" id="t-obra"><p>Dirigimos la obra y te damos la llave. Entrás con las luces encendidas.</p></div></div></div><div class="tres"><img src="dibujo.jpg" alt="El dibujo a lápiz de la casa" class="si"><img src="maqueta_fin.jpg" alt="La maqueta blanca de la casa" class=""><img src="casa.jpg" alt="La casa terminada frente al mar" class=""></div></section></div>
+<div class="vista" data-v="contacto" hidden><section id="contacto"><video id="nado" src="nado.mp4" poster="nado.jpg" muted playsinline preload="none" aria-label="Una mujer nada hasta el borde de la piscina y mira el mar al atardecer"></video><form id="idea"><h2>Contanos tu idea</h2>
+<label>Tu nombre<input name="nombre" autocomplete="name" required></label><label>Tu mail<input name="mail" type="email" autocomplete="email" required></label>
+<fieldset class="op"><legend>¿Qué tenés en mente?</legend><label><input type="radio" name="que" value="Una casa nueva" checked><span>Una casa nueva</span></label><label><input type="radio" name="que" value="Una reforma"><span>Una reforma</span></label><label><input type="radio" name="que" value="Un desarrollo"><span>Un desarrollo</span></label></fieldset>
+<label>Contanos un poco más<textarea name="msj" rows="3"></textarea></label><p id="cocina" hidden></p>
+<button class="oro">Enviar</button><p id="listo" role="status"></p></form></section></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),gl=$('gl').getContext('webgl',{antialias:false}),c2=$('plano').getContext('2d');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tramo=(p,a,b)=>cl((p-a)/(b-a)),suave=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Tramos del recorrido (0 a 1) ---------- */
+const T={plano:[0,.2],giro:[.22,.38],lapiz:[.34,.58],nom:[.5,.62],real:[.63,.8],oro:[.79,.94],ui:[.9,.96]};
+
+/* ---------- Papel, dibujo y foto ---------- */
+const vs='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+const fs=`precision highp float;varying vec2 v;uniform sampler2D casa,lapiz,mapa,nombre;uniform vec4 k;uniform vec2 tam;uniform float pl,pr,lu,pn,bn;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 s=vec2(v.x,1.-v.y)*tam;vec2 u=(s-k.xy)/k.zw;u.x=1.-abs(1.-abs(u.x));
+ float g=n(s*.9)*.5+n(s*.33)*.5;
+ vec3 papel=vec3(.973,.961,.929)*(.985+.03*(g-.5));
+ vec3 m=texture2D(mapa,u).rgb;vec3 lp=texture2D(lapiz,u).rgb;float tinta=1.-lp.r;
+ float ver=smoothstep(0.,.018,pl*1.03-m.r-.008);
+ vec3 dib=mix(papel,vec3(.40,.365,.335),clamp(tinta*ver*(.86+.3*g),0.,1.));
+ vec3 f=texture2D(casa,u).rgb;if(u.y<.16){vec3 c=vec3(0.);for(int i=0;i<9;i++)c+=texture2D(casa,vec2(.06+.11*float(i),.02)).rgb/9.;f=mix(c,f,smoothstep(0.,.16,u.y));}
+ f=mix(f,f*vec3(.5,.56,.66),m.b*(1.-smoothstep(0.,.05,lu*1.06-m.g)));
+ float cielo=(1.-lp.g)*(1.-lp.b)*(1.-smoothstep(.563,.569,u.y));
+ vec4 nm=texture2D(nombre,v);float pasa=1.-smoothstep(pn-.06,pn,v.x*.98);
+ dib=mix(dib,vec3(.40,.365,.335),nm.r*cielo*pasa*(.6+.3*g));
+ float r=mix(smoothstep(.2,.8,pr),smoothstep(.45,1.,pr),cielo);r=mix(r,smoothstep(0.,.5,pr),lp.g);
+ float sy=clamp(v.y,0.,1.);f=mix(f,vec3(.47,.66,.72),cielo*smoothstep(bn-.16,bn+.3,sy)*.88);
+ vec3 nac=mix(vec3(1.),mix(vec3(1.,.93,.87),vec3(.88,.97,.98),.5+.5*sin(v.x*9.+v.y*5.)),.55);f=mix(f,nac,nm.g*cielo*smoothstep(.5,1.,pr));
+ gl_FragColor=vec4(mix(dib,f,r),1.);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);gl.useProgram(pg);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const la=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pg,n),uk=U('k'),ut=U('tam'),upl=U('pl'),upr=U('pr'),ulu=U('lu'),upn=U('pn'),ubn=U('bn');
+const textura=async(n,archivo,i)=>{const b=await(await fetch(archivo)).blob(),im=await createImageBitmap(b,{colorSpaceConversion:'none'});
+ gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const q of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE);
+ for(const q of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,q,gl.LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.uniform1i(U(n),i)};
+
+/* ---------- Plano: líneas reales en el suelo, vistas por una cámara que se inclina ---------- */
+const F=541,CX=688,CY=384,AL=Math.atan(75/F),co=Math.cos(AL),se=Math.sin(AL);
+const suelo=(x,y)=>{const a=(x-CX)/F,b=(y-CY)/F,t=1/(b*co-se);return[a*t,t*(b*se+co)]};
+const C=suelo(573,533),A=suelo(376,512),D=suelo(765,497);
+const q=(a,b)=>[C[0]+(A[0]-C[0])*a+(D[0]-C[0])*b,C[1]+(A[1]-C[1])*a+(D[1]-C[1])*b];
+const L=[];const li=(p1,p2,w=1.5,o=.85)=>L.push({a:p1,b:p2,w,o}),caja=(a0,b0,a1,b1,w,o)=>{const e=[q(a0,b0),q(a1,b0),q(a1,b1),q(a0,b1)];e.forEach((x,i)=>li(x,e[(i+1)%4],w,o))};
+const M=1.57,g=.035;
+/* guías */
+for(const a of[0,M]){li(q(a,-.55),q(a,1.5),.7,.3)}for(const b of[0,1]){li(q(-.4,b),q(M+.45,b),.7,.3)}
+/* muros exteriores e interiores */
+caja(0,0,M,1,2.4,.95);caja(g,g,M-g,1-g,1.3,.8);
+const muro=(a0,b0,a1,b1)=>{const h=a0===a1;li(q(a0,b0),q(a1,b1),1.6,.9);li(h?q(a0+g,b0):q(a0,b0+g),h?q(a1+g,b1):q(a1,b1+g),1.6,.9)};
+muro(.95,g,.95,.36);muro(.95,.52,.95,1-g);muro(.95,.52,M-g,.52);muro(g,.62,.3,.62);muro(.52,.62,.95,.62);
+/* puertas */
+const arco=(a,b,r,i,s)=>{let u=q(a+r*Math.cos(i)*1.45,b+r*Math.sin(i));li(q(a,b),u,1.1,.7);for(let k=1;k<=6;k++){const t=i+s*k*Math.PI/12,w=q(a+r*Math.cos(t)*1.45,b+r*Math.sin(t));li(u,w,.9,.6);u=w}};
+arco(.95,.36,.16,Math.PI/2,1);arco(.3,.62,.15,0,1);
+/* escalera y muebles */
+for(let i=0;i<7;i++)li(q(1.05+i*.06,.57),q(1.05+i*.06,.76),.9,.6);
+caja(.16,.12,.3,.5,1,.6);caja(.3,.12,.52,.24,1,.6);caja(.4,.31,.54,.45,1,.55);caja(.14,.72,.48,.88,1,.6);caja(.62,.9,.92,.96,1,.6);caja(1.08,.1,1.42,.36,1,.6);
+/* escalones, piscina y borde infinito */
+const s=suelo;li(s(-60,705),s(830,497),1.1,.7);li(s(-60,737),s(838,504),1.1,.7);
+const P1=s(478,653),P2=s(875,507),P3=s(1025,510),P4=[1.87,1.49];li(P1,P2,2.2,.9);li(P2,P3,2,.85);li(P3,P4,2.2,.9);li(P4,P1,2,.85);
+const me=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
+for(let i=1;i<8;i++){const a=me(P1,P2,i/8),b=me(P4,P3,i/8);li(me(a,b,.3),me(a,b,.3+.12+.25*((i*37%10)/10)),.7,.4)}
+/* cotas */
+const cota=(p1,p2)=>{li(p1,p2,.9,.6);const x=p2[0]-p1[0],z=p2[1]-p1[1],n=Math.hypot(x,z),e=[(x+z)/n*.22,(z-x)/n*.22];for(const p of[p1,p2])li([p[0]-e[0],p[1]-e[1]],[p[0]+e[0],p[1]+e[1]],1.1,.8)};
+cota(q(0,1.22),q(M,1.22));cota(q(M+.25,0),q(M+.25,1));
+const T0=[['Living',.64,.36,1],['Comedor',.6,.8,.9],['Dormitorio',1.26,.24,.85],['Escalera',1.24,.86,.8],['10,00 m',.78,1.34,.85],['9,50 m',M+.52,.5,.85]].map(t=>[t[0],q(t[1],t[2]),t[3]]);
+T0.push(['Piscina infinita',me(me(P1,P2,.5),me(P4,P3,.5),.55),1.05],['Mar',[8.6,6.6],1.25],['Terraza',[-7.2,5.2],1]);
+/* tiempos de cada trazo */
+const lar=l=>Math.hypot(l.a[0]-l.b[0],l.a[1]-l.b[1]);let tot=0;for(const l of L){l.i=tot;tot+=lar(l)**.6;l.f=tot}
+const arr=[.2,11.6,18],cam=t=>{const e=suave(t);return{x:mix(arr[0],0,e),z:mix(arr[1],0,suave(cl(t*1.15))),h:mix(arr[2],1,1-(1-e)**1.6),a:mix(-Math.PI/2,AL,e)}};
+const ver=(p,c)=>{const x=p[0]-c.x,z=p[1]-c.z,y=-c.h,cs=Math.cos(c.a),sn=Math.sin(c.a);return[x,-(y*cs-z*sn),z*cs+y*sn]};
+const pan=v=>[(CX+F*v[0]/v[2]-160)/1190*1376,(CY+F*v[1]/v[2]-82)/1190*1376];
+
+let W=0,H=0,dpr=1,K=[0,0,1,1],K0=K,e=1,e0=1;
+/* nombre gigante: rojo = contorno a lápiz, verde = letra llena que se funde hacia abajo */
+let baseN=.65,NB;const cn=document.createElement('canvas'),cx=cn.getContext('2d'),tn=gl.createTexture();
+const rotular=()=>{cn.width=W*dpr;cn.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+ const{t,cap,base,sep}=NB,X=W/2+sep/2;baseN=1-base/H;
+ cx.font=`400 ${t}px Marcellus`;cx.letterSpacing=sep+'px';cx.textAlign='center';cx.textBaseline='alphabetic';
+ cx.lineJoin='round';cx.strokeStyle='rgb(80,0,0)';cx.lineWidth=2;cx.strokeText('NÁCAR',X+1.4,base+1);cx.strokeStyle='rgb(180,0,0)';cx.lineWidth=2.8;cx.strokeText('NÁCAR',X,base);cx.fillStyle='#000';cx.fillText('NÁCAR',X,base);
+ cx.globalCompositeOperation='lighter';
+ const G=cx.createLinearGradient(0,base-cap,0,base);G.addColorStop(0,'rgb(0,245,0)');G.addColorStop(.55,'rgb(0,225,0)');G.addColorStop(1,'rgb(0,135,0)');cx.fillStyle=G;cx.fillText('NÁCAR',X,base);
+ cx.strokeStyle='rgb(60,0,0)';for(const y of[base-cap,base]){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+ cx.globalCompositeOperation='source-over';gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tn);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ for(const q of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE);for(const q of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,q,gl.LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cn);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.uniform1i(U('nombre'),3)};
+const medir=()=>{const r=$('hoja').getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);for(const c of[$('gl'),$('plano')]){c.width=W*dpr;c.height=H*dpr}
+ e=Math.max(W/1376*.89,Math.min(H/768*.95,W/(1376*.46)));const w=1376*e,h=768*e;
+ cx.font='400 100px Marcellus';cx.letterSpacing='0px';const an=cx.measureText('NÁCAR').width;let t=Math.min(W*.92/an*100,H*.35/.7);const sep=cl((W*.92-an*t/100)/4,0,t*.3);const cap=t*.7,cima=Math.max(84,H*.105)+cap*.36;
+ const ky=Math.max(H-h,Math.min(cima+cap*.58-h*.194,H-h*.85));K=[w<W?0:cl(W/2-w*(W<H?.36:.45),W-w,0),ky,w,h];NB={t,cap,sep,base:h+ky<=H+1?ky+h*.194+cap*.4:cima+cap};gl.viewport(0,0,W*dpr,H*dpr);K0=K;e0=e;rotular()};
+const plano=p=>{c2.setTransform(dpr,0,0,dpr,0,0);c2.clearRect(0,0,W,H);const fuera=tramo(p,.42,.53);if(fuera>=1)return;
+ const giro=tramo(p,...T.giro),c=cam(giro),av=(.1+.9*tramo(p,...T.plano))*tot;c2.lineCap='round';c2.strokeStyle='#6f645a';
+ for(const l of L){if(av<=l.i)continue;const t=cl((av-l.i)/(l.f-l.i));let a=ver(l.a,c),b=ver(me(l.a,l.b,t),c);const m=.12;if(a[2]<m&&b[2]<m)continue;
+  if(a[2]<m){const k=(m-a[2])/(b[2]-a[2]);a=a.map((v,i)=>mix(v,b[i],k))}else if(b[2]<m){const k=(m-b[2])/(a[2]-b[2]);b=b.map((v,i)=>mix(v,a[i],k))}
+  a=pan(a);b=pan(b);let[x1,y1,x2,y2]=[a[0]*e+K[0],a[1]*e+K[1],b[0]*e+K[0],b[1]*e+K[1]];
+  const j=(l.i*7.3)%1.2-.6,z=Math.max(.75,Math.min(1.3,e));const dy=K[1]>0?-K[1]*.5*(1-suave(giro)):0;y1+=dy;y2+=dy;c2.globalAlpha=l.o*(1-fuera)*.75;c2.lineWidth=l.w*z;c2.beginPath();c2.moveTo(x1,y1);c2.quadraticCurveTo((x1+x2)/2+j,(y1+y2)/2-j,x2,y2);c2.stroke();
+  c2.globalAlpha*=.4;c2.lineWidth=l.w*z*.6;c2.beginPath();c2.moveTo(x1+j,y1+j);c2.lineTo(x2-j*.6,y2+j*.6);c2.stroke()}
+ c2.fillStyle='#6f645a';c2.textAlign='center';c2.textBaseline='middle';
+ T0.forEach((t,i)=>{const o=tramo(p,.08+i*.013,.11+i*.013)*(1-tramo(p,.22,.27));if(!o)return;const v=pan(ver(t[1],c));c2.globalAlpha=o*.85;c2.font=`${Math.max(12,Math.min(24,19*e))*t[2]}px "Architects Daughter",cursive`;const X=v[0]*e+K[0],Y=v[1]*e+K[1]+(K[1]>0?-K[1]*.5*(1-suave(giro)):0);c2.strokeStyle='#f6f3ea';c2.lineWidth=7;c2.lineJoin='round';c2.strokeText(t[0],X,Y);c2.fillText(t[0],X,Y)})};
+
+/* ---------- Línea dorada: puntos medidos sobre la foto ---------- */
+const O=[{d:0,t:.6,p:[[297,508.6],[295,353],[656.6,241.3],[837.6,358]]},
+ {d:.12,t:.6,p:[[349,514],[382.6,430],[684,409],[837.6,434]]},
+ {d:.35,t:.65,p:[[1010,771],[478,653],[875,507],[1025,510],[1322,764]]}];
+for(const o of O){o.l=[0];for(let i=1;i<o.p.length;i++)o.l.push(o.l[i-1]+Math.hypot(o.p[i][0]-o.p[i-1][0],o.p[i][1]-o.p[i-1][1]))}
+const COLA=300,en=(o,l)=>{let i=1;while(i<o.l.length-1&&o.l[i]<l)i++;return me(o.p[i-1],o.p[i],cl((l-o.l[i-1])/(o.l[i]-o.l[i-1])))};
+const oro=p=>{const v=tramo(p,...T.oro);if(v<=0||v>=1)return;c2.setTransform(dpr,0,0,dpr,0,0);c2.globalAlpha=1;c2.lineJoin='round';c2.lineCap='butt';c2.globalCompositeOperation='lighter';const z=Math.max(.8,Math.min(1.5,e));
+ const aP=q=>[(q[0]-160)/1190*1376*e+K[0],(q[1]-82)/1190*1376*e+K[1]];
+ for(const o of O){const k=(v-o.d)/o.t;if(k<=0||k>=1)continue;const tot=o.l.at(-1),cab=k*(tot+COLA),N=44;
+  for(let i=0;i<N;i++){const l0=cab-COLA*(1-i/N),l1=cab-COLA*(1-(i+1)/N);if(l1<=0||l0>=tot)continue;const f=((i+1)/N)**1.7,x=cl(l0,0,tot),y=cl(l1,0,tot),c=[aP(en(o,x))];
+   o.l.forEach((l,j)=>{if(l>x&&l<y)c.push(aP(o.p[j]))});c.push(aP(en(o,y)));
+   c2.beginPath();c.forEach((q,j)=>j?c2.lineTo(...q):c2.moveTo(...q));
+   for(const[w,r,g,b,a]of[[22,255,160,50,.05],[12,255,170,60,.1],[6,255,180,75,.22],[2.6,255,205,120,.8],[1.2,255,240,205,.95]]){c2.lineWidth=w*z;c2.strokeStyle=`rgba(${r},${g},${b},${a*f})`;c2.stroke()}}
+  if(cab<tot+40){const u=aP(en(o,Math.min(cab,tot))),R=22*z,G=c2.createRadialGradient(...u,0,...u,R),f=1-cl((cab-tot)/40);G.addColorStop(0,`rgba(255,246,218,${f})`);G.addColorStop(.18,`rgba(255,205,100,${.7*f})`);G.addColorStop(1,'rgba(255,190,70,0)');c2.fillStyle=G;c2.beginPath();c2.arc(...u,R,0,7);c2.fill()}}
+ c2.globalCompositeOperation='source-over'};
+const ver2=(id,o)=>{const x=$(id);x.style.opacity=o;x.classList.toggle('sale',o<=0)};
+const pintar=p=>{/* la cámara se acerca despacio mientras la casa se hace real */
+ const zz=quieto?1:1+.02*suave(tramo(p,T.lapiz[1]-.04,1)),fx=K0[0]+K0[2]*.44,fy=K0[1]+K0[3]*.6;e=e0*zz;K=[fx-(fx-K0[0])*zz,fy-(fy-K0[1])*zz,K0[2]*zz,K0[3]*zz];
+ const u=suave(tramo(p,...T.ui));ver2('menu',u);ver2('bm',u);ver2('pie',u);ver2('cta',u);$('cab').classList.toggle('foto',tramo(p,...T.real)>.62);ver2('salta',1-u);
+ gl.uniform4f(uk,K[0]*dpr,K[1]*dpr,K[2]*dpr,K[3]*dpr);gl.uniform2f(ut,W*dpr,H*dpr);gl.uniform1f(upl,tramo(p,...T.lapiz));gl.uniform1f(upr,tramo(p,...T.real));gl.uniform1f(ubn,baseN);gl.uniform1f(upn,tramo(p,...T.nom)*1.06);gl.uniform1f(ulu,tramo(p,...T.oro));gl.drawArrays(gl.TRIANGLES,0,3);plano(p);oro(p);$('baja').style.opacity=1-tramo(p,.02,.06)};
+let act=-1,cam0=true;const meta=()=>cl(scrollY/($('pista').offsetHeight-innerHeight));
+const paso=()=>{if(vista!=='inicio'){requestAnimationFrame(paso);return}const m=meta(),n=act<0||quieto?m:act+(m-act)*.12,fin=Math.abs(m-n)<.00005?m:n;if(fin!==act||cam0){act=fin;cam0=false;pintar(act)}requestAnimationFrame(paso)};
+$('salta').onclick=()=>scrollTo({top:fin(),behavior:'instant'});$('bm').onclick=()=>{const a=$('menu').classList.toggle('ab');$('bm').setAttribute('aria-expanded',a)};
+/* páginas: cada opción del menú abre la suya */
+const vistas=[...document.querySelectorAll('.vista')],lugar={};let vista='inicio';
+const fin=()=>$('pista').offsetHeight-innerHeight;
+const marca=n=>[...$('menu').children].forEach((a,i)=>{const m=i===n;a.classList.toggle('act',m);m?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+/* encabezado: en la portada se va con la foto; después aparece y queda */
+const cab=()=>{const c=$('cab');if(vista!=='inicio'){c.classList.remove('escena');c.style.transform=c.style.transition='';c.classList.remove('foto');c.classList.add('claro');marca({proyectos:1,pinar:1,espacio:3,estudio:4}[vista]??-1);return}
+ const o=scrollY-fin(),t=o<innerHeight-8;c.classList.toggle('claro',!t);if(!t)c.classList.remove('foto');else if(act>.9)c.classList.add('foto');
+ c.style.transition=t&&o<innerHeight*.5?'color .5s':'';c.style.transform=t&&o>0?`translateY(${-Math.min(o,innerHeight*.5+200)}px)`:'';if(t&&o>40)$('menu').classList.remove('ab');
+ const fi=!t&&final3d>.87;c.classList.toggle('escena',fi);marca(t?0:fi?-1:2)};
+addEventListener('scroll',cab,{passive:true});
+let final3d=0;addEventListener('casa3d',e=>{const a=final3d>.87;final3d=e.detail;if(a!==final3d>.87)cab()});
+/* destinos: inicio (portada), casa (sección de la home) y espacio (página propia) */
+const abrir=(v,guarda,suave2)=>{const pag=v==='casa'?'inicio':v;if(!vistas.some(x=>x.dataset.v===pag))return false;const cambia=pag!==vista;
+ if(guarda)try{history.pushState({v},'','#'+v)}catch(e){}
+ if(cambia){vista=pag;vistas.forEach(x=>x.hidden=x.dataset.v!==pag);
+  dispatchEvent(new Event('resize'));if(pag==='espacio')maqueta();else $('mq').pause();if(pag==='contacto'){cocina();const v=$('nado');if(!quieto){try{v.currentTime=0}catch(e){}const x=v.play();if(x)x.catch(()=>{})}}}
+ $('menu').classList.remove('ab');$('bm').setAttribute('aria-expanded',false);
+ if(v!=='inicio'||cambia){act=1;cam0=true;for(const i of['menu','cta','bm'])ver2(i,1);ver2('salta',0)}
+ const y=v==='casa'?$('casa').offsetTop:v==='inicio'?fin():0;scrollTo({top:y,behavior:cambia||quieto||!suave2?'instant':'smooth'});cab();return true};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();abrir(a.getAttribute('href').slice(1),true,true)});
+addEventListener('popstate',()=>abrir(location.hash.slice(1)||'inicio'));
+marca(0);
+/* maqueta: el video corre solo, una vez, al entrar */
+const maqueta=()=>{const v=$('mq');if(quieto)return;try{v.currentTime=0}catch(e){}const x=v.play();if(x)x.catch(()=>{})};
+/* simulador de materiales */
+{const f=document.querySelector('.mat'),pon=()=>{for(const i of f.querySelectorAll('input')){if(i.value)$('c-'+i.value).classList.toggle('si',i.checked);if(i.checked)$('o-'+i.name).textContent=i.dataset.n}};f.addEventListener('change',pon);f.addEventListener('reset',()=>setTimeout(pon));pon()}
+/* estudio: tres momentos de la misma casa */
+{const ps=[...document.querySelectorAll('.paso')],im=document.querySelectorAll('.tres img');ps.forEach((p,i)=>p.querySelector('button').onclick=()=>ps.forEach((x,j)=>{x.classList.toggle('abre',i===j);x.querySelector('button').setAttribute('aria-expanded',i===j);im[j].classList.toggle('si',i===j)}))}
+/* contacto: es una demo, no envía nada */
+const cocina=()=>{const v=[...document.querySelectorAll('.mat input:checked')],c=$('cocina');c.hidden=!v.some(x=>x.value);c.textContent='Sumamos la cocina que armaste: '+v.map(x=>x.dataset.n.toLowerCase()).join(', ')+'.'};
+$('idea').onsubmit=e=>{e.preventDefault();$('listo').textContent='Gracias, '+e.target.nombre.value.trim()+'. Esta web es una demostración, así que tu mensaje no se envió.'};
+/* ambientes: al tocar se despliega la descripción, de a uno */
+document.querySelectorAll('.linea').forEach(l=>l.querySelectorAll('figure').forEach((f,_,t)=>{const v=()=>{const a=!f.classList.contains('abre');t.forEach(x=>{const m=x===f&&a;x.classList.toggle('abre',m);x.querySelector('button').setAttribute('aria-expanded',m)});if(a&&innerWidth<=760)f.scrollIntoView({inline:'start',block:'nearest',behavior:quieto?'auto':'smooth'})};f.querySelector('button').onclick=v;f.querySelector('img').onclick=v}));
+new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();import('./casa3d.js')}},{rootMargin:'150% 0px'}).observe($('v-pista'));
+window.probar=p=>{act=p;pintar(p)};
+addEventListener('resize',()=>{medir();cam0=true});
+Promise.all([document.fonts.load('20px Marcellus'),textura('casa','casa.jpg',0),textura('lapiz','lapiz.png',1),textura('mapa','mapa.png',2),document.fonts.load('20px "Architects Daughter"').catch(()=>0)]).then(()=>{medir();cam0=true;if(location.hash.length>1&&location.hash!=='#inicio')abrir(location.hash.slice(1));if(!location.search.includes('prueba'))paso();window.listo=1}).catch(x=>{$('baja').textContent='No se pudieron cargar las imágenes. Recargá la página.';console.error(x)});
+}
+</script></body></html>
